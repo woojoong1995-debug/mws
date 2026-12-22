@@ -174,3 +174,11 @@ def export_to_csv():
         ])
 
     return '\ufeff' + output.getvalue()
+
+def save_data(data):
+    snapshot = list(data) if data is not None else []
+
+    def work(docs):
+        docs[DB_FILE].data = list(snapshot)
+
+    run_edit([(DB_FILE, [])], work)
