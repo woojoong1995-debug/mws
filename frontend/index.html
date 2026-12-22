@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>C&Tech 재고 관리</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C&amp;Tech 재고 관리</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="data:,">
@@ -11,131 +11,114 @@
 </head>
 <body>
 
-<!-- ══════════════════════════════════════
+<!-- =====================================================
   로그인 / 회원가입 화면
-══════════════════════════════════════ -->
-<div id="auth-screen" style="display:none;min-height:100vh;width:100%;background:#f0f2f5;justify-content:center;align-items:center;padding:20px">
-  <div style="background:var(--card);border-radius:16px;padding:28px 24px;width:100%;max-width:380px;box-shadow:0 4px 20px rgba(0,0,0,0.08)">
-
-    <div style="text-align:center;margin-bottom:24px">
-      <img id="login-logo-img" src="/a-logo.png" style="height:64px;object-fit:contain">
-      <p style="font-size:12px;color:var(--txt2);margin-top:6px">재고 관리 시스템</p>
+===================================================== -->
+<div id="auth-screen" class="auth-screen" style="display:none">
+  <div class="auth-box">
+    <div class="auth-logo-wrap">
+      <img id="login-logo-img" src="/a-logo.png" alt="C&amp;Tech 로고" class="auth-logo">
+      <p class="auth-subtitle">재고 관리 시스템</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;background:#f3f4f6;border-radius:10px;padding:3px;margin-bottom:20px">
-      <button id="tab-login" onclick="showAuthTab('login')"
-        style="padding:9px;font-size:14px;font-weight:600;border:none;border-radius:8px;cursor:pointer;background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,0.1)">
-        로그인
-      </button>
-      <button id="tab-register" onclick="showAuthTab('register')"
-        style="padding:9px;font-size:14px;font-weight:600;border:none;border-radius:8px;cursor:pointer;background:transparent;color:#6b7280">
-        회원가입
-      </button>
+    <div class="auth-tabs">
+      <button type="button" id="tab-login" class="auth-tab active" onclick="showAuthTab('login')">로그인</button>
+      <button type="button" id="tab-register" class="auth-tab" onclick="showAuthTab('register')">회원가입</button>
     </div>
 
-    <!-- 로그인 폼 -->
     <div id="login-form">
-      <div style="margin-bottom:14px">
-        <label>아이디</label>
-        <input type="text" id="login-username" placeholder="아이디 입력">
+      <div class="field-group">
+        <label for="login-username">아이디</label>
+        <input type="text" id="login-username" placeholder="아이디 입력" autocomplete="username">
       </div>
-      <div style="margin-bottom:20px">
-        <label>비밀번호</label>
-        <input type="password" id="login-password" placeholder="비밀번호 입력">
+      <div class="field-group">
+        <label for="login-password">비밀번호</label>
+        <input type="password" id="login-password" placeholder="비밀번호 입력" autocomplete="current-password">
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
-        <input type="checkbox" id="save-login" style="width:16px;height:16px;cursor:pointer">
-        <label for="save-login" style="margin:0;cursor:pointer">아이디/비밀번호 저장</label>
+      <div class="check-row">
+        <input type="checkbox" id="save-login" class="check-input">
+        <label for="save-login" class="check-label">아이디/비밀번호 저장</label>
       </div>
-      <button id="btn-login" class="btn btn-dark">로그인</button>
-      <div id="login-error" style="display:none;margin-top:10px;padding:10px;background:#fef2f2;border-radius:8px;font-size:13px;color:#dc2626;text-align:center"></div>
+      <button type="button" id="btn-login" class="btn btn-dark">로그인</button>
+      <div id="login-error" class="msg-error" style="display:none"></div>
     </div>
 
-    <!-- 회원가입 폼 -->
     <div id="register-form" style="display:none">
-      <div style="margin-bottom:12px">
-        <label>이름</label>
+      <div class="field-group">
+        <label for="reg-name">이름</label>
         <input type="text" id="reg-name" placeholder="실명 입력">
       </div>
-      <div style="margin-bottom:12px">
-        <label>아이디</label>
+      <div class="field-group">
+        <label for="reg-username">아이디</label>
         <input type="text" id="reg-username" placeholder="영문/숫자 조합">
       </div>
-      <div style="margin-bottom:12px">
-        <label>비밀번호</label>
+      <div class="field-group">
+        <label for="reg-password">비밀번호</label>
         <input type="password" id="reg-password" placeholder="4자 이상">
       </div>
-      <div style="margin-bottom:20px">
+      <div class="field-group">
         <label>소속 팀</label>
         <div class="row2">
-          <div id="reg-team-material" onclick="selectRegTeam('material')"
-            style="padding:11px;font-size:14px;font-weight:600;border:2px solid #1a1a1a;border-radius:8px;cursor:pointer;text-align:center;background:#1a1a1a;color:#fff">
-            자재팀
-          </div>
-          <div id="reg-team-production" onclick="selectRegTeam('production')"
-            style="padding:11px;font-size:14px;font-weight:600;border:2px solid var(--border2);border-radius:8px;cursor:pointer;text-align:center;background:var(--card);color:var(--txt2)">
-            생산팀
-          </div>
+          <div id="reg-team-material" class="team-choice selected" onclick="selectRegTeam('material')">자재팀</div>
+          <div id="reg-team-production" class="team-choice" onclick="selectRegTeam('production')">생산팀</div>
         </div>
         <input type="hidden" id="reg-team" value="material">
       </div>
-      <button id="btn-register" class="btn btn-dark">가입 신청</button>
-      <p style="font-size:12px;color:var(--txt2);text-align:center;margin-top:10px">운영자 승인 후 로그인 가능합니다</p>
-      <div id="reg-msg" style="display:none;margin-top:10px;padding:10px;border-radius:8px;font-size:13px;text-align:center"></div>
+      <button type="button" id="btn-register" class="btn btn-dark">가입 신청</button>
+      <p class="auth-hint">운영자 승인 후 로그인 가능합니다</p>
+      <div id="reg-msg" class="msg-info" style="display:none"></div>
     </div>
-
   </div>
 </div>
 
-<!-- ══════════════════════════════════════
-  메인 앱 영역
-══════════════════════════════════════ -->
+<!-- =====================================================
+  메인 애플리케이션 영역
+===================================================== -->
 <div class="app" id="main-app" style="display:none">
 
   <div id="header-name" style="display:none"></div>
-  <div style="display:flex;justify-content:center;margin-bottom:14px">
-    <div style="cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0.1)" id="logo-btn" title="홈으로 이동">
-      <img id="logo-img" src="/a-logo.png" alt="C&Tech" style="height:50px;display:block;object-fit:contain">
+
+  <div class="brand-header">
+    <div id="logo-btn" class="brand-logo-btn" title="홈으로 이동">
+      <img id="logo-img" src="/a-logo.png" alt="C&amp;Tech" class="brand-logo">
     </div>
   </div>
 
-  <!-- 상단 탭 네비게이션 (PC에서 자동 노출) -->
-  <div class="nav">
-    <button id="nav-home" class="active">🏠 홈</button>
-    <button id="nav-inbound" class="material-tab">입고</button>
-    <button id="nav-pending" class="material-tab">📥 입고대기 <span id="pending-nav-badge" style="display:none;background:#dc2626;color:#fff;font-size:11px;padding:1px 6px;border-radius:99px;margin-left:3px">0</span></button>
-    <button id="nav-dispatch" class="material-tab">불출</button>
-    <button id="nav-hwanjip" class="material-tab">환입</button>
-    <button id="nav-stock" class="material-tab">재고</button>
-    <button id="nav-history" class="material-tab">이력/날짜조회</button>
-    <button id="nav-reconcile" class="material-tab">📊 재고대조</button>
-    <button id="nav-req-manage" class="material-tab" style="display:none">불출요청</button>
-    <button id="nav-req-apply" class="production-tab" style="display:none">불출신청</button>
-    <button id="nav-req-status" class="production-tab" style="display:none">신청현황</button>
-    <button id="nav-prod-stock" class="production-tab" style="display:none">재고현황</button>
-    <button id="nav-catalog" class="material-tab" style="display:none;color:#5b21b6">품목관리</button>
-    <button id="nav-admin" style="display:none;color:#ff3b30">직원관리</button>
-  </div>
+  <nav class="nav" aria-label="주요 메뉴">
+    <button type="button" id="nav-home" class="active">🏠 홈</button>
+    <button type="button" id="nav-inbound" class="material-tab">입고</button>
+    <button type="button" id="nav-pending" class="material-tab">
+      📥 입고대기 <span id="pending-nav-badge" class="nav-badge" style="display:none">0</span>
+    </button>
+    <button type="button" id="nav-dispatch" class="material-tab">불출</button>
+    <button type="button" id="nav-hwanjip" class="material-tab">환입</button>
+    <button type="button" id="nav-stock" class="material-tab">재고</button>
+    <button type="button" id="nav-history" class="material-tab">이력/날짜조회</button>
+    <button type="button" id="nav-reconcile" class="material-tab">📊 재고대조</button>
+    <button type="button" id="nav-req-manage" class="material-tab" style="display:none">불출요청</button>
+    <button type="button" id="nav-req-apply" class="production-tab" style="display:none">불출신청</button>
+    <button type="button" id="nav-req-status" class="production-tab" style="display:none">신청현황</button>
+    <button type="button" id="nav-prod-stock" class="production-tab" style="display:none">재고현황</button>
+    <button type="button" id="nav-catalog" class="material-tab nav-catalog" style="display:none">품목관리</button>
+    <button type="button" id="nav-admin" class="nav-admin" style="display:none">직원관리</button>
+  </nav>
 
-  <!-- ══════════════════════════════════════
-    [0] 홈 탭
-  ══════════════════════════════════════ -->
-  <div id="sec-home" class="section active">
+  <!-- [0] 홈 대시보드 탭 -->
+  <section id="sec-home" class="section active">
     <div class="home-header">
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="home-header-row">
         <div>
           <div class="home-greeting" id="home-greeting">안녕하세요 👋</div>
           <div class="home-date" id="home-date"></div>
-          <div id="home-team-badge" style="margin-top:4px;font-size:11px;padding:2px 8px;border-radius:6px;display:inline-block;font-weight:600"></div>
+          <div id="home-team-badge" class="team-badge"></div>
         </div>
-        <div style="display:flex;gap:8px;flex-shrink:0;margin-left:12px">
-          <button id="btn-change-pw" style="font-size:12px;color:var(--txt2);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer">비밀번호 변경</button>
-          <button id="btn-logout" style="font-size:12px;color:#ff3b30;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer">로그아웃</button>
+        <div class="home-header-actions">
+          <button type="button" id="btn-change-pw" class="header-action-btn">비밀번호 변경</button>
+          <button type="button" id="btn-logout" class="header-action-btn danger">로그아웃</button>
         </div>
       </div>
     </div>
 
-    <!-- 4대 핵심 요약 카드 (클릭 시 날짜별 상세 조회 화면으로 이동) -->
     <div class="home-stats">
       <div class="home-stat" onclick="openDashboardDetail('in')">
         <div class="home-stat-label"><span>오늘 입고</span><span>›</span></div>
@@ -159,71 +142,66 @@
       </div>
     </div>
 
-    <!-- 자재팀 홈 버튼 (재고 버튼 제거 -> 상단 카드로 통합하여 깔끔하게 구성) -->
     <div id="home-grid-material" class="home-grid">
       <div class="home-icon-btn" onclick="switchTab('inbound', document.getElementById('nav-inbound'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#1c1c1e,#3a3a3c)"><i class="ti ti-package-import" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-dark"><i class="ti ti-package-import"></i></div>
         <span class="home-icon-label">입고 등록</span>
       </div>
       <div class="home-icon-btn" onclick="switchTab('pending', document.getElementById('nav-pending'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#059669,#047857)"><i class="ti ti-truck-loading" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-green"><i class="ti ti-truck-loading"></i></div>
         <span class="home-icon-label">입고 대기</span>
       </div>
       <div class="home-icon-btn" id="home-dispatch-btn" onclick="switchTab('dispatch', document.getElementById('nav-dispatch'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#0a84ff,#0066cc)"><i class="ti ti-package-export" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-blue"><i class="ti ti-package-export"></i></div>
         <span class="home-icon-label">불출 처리</span>
       </div>
       <div class="home-icon-btn" onclick="switchTab('hwanjip', document.getElementById('nav-hwanjip'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#30d158,#25a244)"><i class="ti ti-arrow-back-up" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-emerald"><i class="ti ti-arrow-back-up"></i></div>
         <span class="home-icon-label">환입 등록</span>
       </div>
       <div class="home-icon-btn" onclick="switchTab('history', document.getElementById('nav-history'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#bf5af2,#9b3dd6)"><i class="ti ti-history" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-purple"><i class="ti ti-history"></i></div>
         <span class="home-icon-label">이력/전산</span>
       </div>
       <div class="home-icon-btn" onclick="switchTab('req-manage', document.getElementById('nav-req-manage'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#ff6b35,#cc4400)"><i class="ti ti-clipboard-list" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-orange"><i class="ti ti-clipboard-list"></i></div>
         <span class="home-icon-label">불출요청</span>
       </div>
       <div class="home-icon-btn" id="home-catalog-btn" style="display:none" onclick="switchTab('catalog', document.getElementById('nav-catalog'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#5b21b6,#3b1580)"><i class="ti ti-database-edit" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-violet"><i class="ti ti-database-edit"></i></div>
         <span class="home-icon-label">품목관리</span>
       </div>
       <div class="home-icon-btn" onclick="switchTab('reconcile', document.getElementById('nav-reconcile'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#0284c7,#0369a1)"><i class="ti ti-scale" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-sky"><i class="ti ti-scale"></i></div>
         <span class="home-icon-label">재고 대조</span>
       </div>
     </div>
 
-    <!-- 생산팀 홈 버튼 -->
     <div id="home-grid-production" class="home-grid" style="display:none">
       <div class="home-icon-btn" onclick="switchTab('req-apply', document.getElementById('nav-req-apply'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#0a84ff,#0066cc)"><i class="ti ti-send" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-blue"><i class="ti ti-send"></i></div>
         <span class="home-icon-label">불출신청</span>
       </div>
       <div class="home-icon-btn" onclick="switchTab('req-status', document.getElementById('nav-req-status'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#bf5af2,#9b3dd6)"><i class="ti ti-list-check" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-purple"><i class="ti ti-list-check"></i></div>
         <span class="home-icon-label">신청현황</span>
       </div>
       <div class="home-icon-btn" onclick="switchTab('prod-stock', document.getElementById('nav-prod-stock'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#ff9f0a,#cc7a00)"><i class="ti ti-box" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-amber"><i class="ti ti-box"></i></div>
         <span class="home-icon-label">재고현황</span>
       </div>
     </div>
 
-    <!-- 운영자 전용 직원관리 버튼 -->
-    <div id="home-admin-btn" style="display:none;margin-top:8px">
+    <div id="home-admin-btn" class="home-admin-row" style="display:none">
       <div class="home-icon-btn" onclick="switchTab('admin', document.getElementById('nav-admin'))">
-        <div class="home-icon-wrap" style="background:linear-gradient(135deg,#ff3b30,#cc2020)"><i class="ti ti-users" style="color:#fff"></i></div>
+        <div class="home-icon-wrap icon-bg-red"><i class="ti ti-users"></i></div>
         <span class="home-icon-label">직원관리 (운영자 전용)</span>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [1] 입고 탭 (자재팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-inbound" class="section">
+  <!-- [1] 입고 등록 탭 -->
+  <section id="sec-inbound" class="section">
     <div class="card">
       <label>품목 유형</label>
       <div class="toggle">
@@ -232,12 +210,11 @@
       </div>
 
       <input type="file" id="ocr-file-in" accept="image/*" style="display:none">
-      <button id="btn-ocr-camera-in" class="btn btn-light" style="margin-bottom:4px">📷 식별표 촬영으로 자동 입력</button>
+      <button type="button" id="btn-ocr-camera-in" class="btn btn-light btn-ocr">📷 식별표 촬영으로 자동 입력</button>
 
-      <!-- 창고 및 보관 방식 -->
       <div class="row2">
         <div>
-          <label>창고</label>
+          <label for="in-wh">창고</label>
           <select id="in-wh">
             <option value="">선택하세요</option>
             <option value="D">D창고</option>
@@ -246,7 +223,7 @@
           </select>
         </div>
         <div>
-          <label>보관 방식</label>
+          <label for="in-st">보관 방식</label>
           <select id="in-st">
             <option value="rack">렉 보관</option>
             <option value="floor">바닥 보관</option>
@@ -254,11 +231,10 @@
         </div>
       </div>
 
-      <!-- D창고 렉 보관: A~F동, 1~16호, 1~3층 -->
       <div id="in-rack-fields">
         <div class="row3">
           <div>
-            <label>구역 (A~F동)</label>
+            <label for="in-zone">구역 (A~F동)</label>
             <select id="in-zone">
               <option value="">-</option>
               <option value="A">A동</option><option value="B">B동</option><option value="C">C동</option>
@@ -266,7 +242,7 @@
             </select>
           </div>
           <div>
-            <label id="in-rack-label">호수 (1~16호)</label>
+            <label for="in-rn" id="in-rack-label">호수 (1~16호)</label>
             <select id="in-rn">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option><option>4</option>
@@ -276,7 +252,7 @@
             </select>
           </div>
           <div>
-            <label>층 (1~3층)</label>
+            <label for="in-fl">층 (1~3층)</label>
             <select id="in-fl">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option>
@@ -285,45 +261,42 @@
         </div>
       </div>
 
-      <!-- D창고 바닥 보관: 1~3구역, 1~15열 -->
       <div id="in-floor-fields" style="display:none">
         <div class="row2">
           <div>
-            <label>바닥 구역 (1~3구역)</label>
+            <label for="in-d-fzone">바닥 구역 (1~3구역)</label>
             <select id="in-d-fzone" onchange="updateLocPreview('in')">
               <option value="">-</option>
               <option value="1">1구역</option><option value="2">2구역</option><option value="3">3구역</option>
             </select>
           </div>
           <div>
-            <label>열 번호 (1~15열)</label>
+            <label for="in-d-fcol">열 번호 (1~13열)</label>
             <select id="in-d-fcol" onchange="updateLocPreview('in')">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
               <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
+              <option>11</option><option>12</option><option>13</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- 천막동 바닥 보관: A~D구역, 1~15열 -->
       <div id="in-t-fields" style="display:none">
         <div class="row2">
           <div>
-            <label>천막 구역 (A~D구역)</label>
+            <label for="in-t-zone">천막 구역 (A~D구역)</label>
             <select id="in-t-zone" onchange="updateLocPreview('in')">
               <option value="">-</option>
               <option value="A">A구역</option><option value="B">B구역</option><option value="C">C구역</option><option value="D">D구역</option>
             </select>
           </div>
           <div>
-            <label>열 번호 (1~15열)</label>
+            <label for="in-col">열 번호 (1~10열)</label>
             <select id="in-col" onchange="updateLocPreview('in')">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
               <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
             </select>
           </div>
         </div>
@@ -331,32 +304,29 @@
 
       <div id="in-loc-preview" class="loc-tip" style="display:none"></div>
 
-      <!-- 품번 및 품목명 -->
       <div class="row2">
         <div>
-          <label>품번 (입력 시 루트/규격 자동 조회)</label>
-          <div style="position:relative">
-            <input type="text" id="in-code" placeholder="예: A11W000020" style="padding-right:38px" oninput="onInboundCodeInput('in')">
-            <button type="button" onclick="searchPrevInbound()" title="품번으로 검색" style="position:absolute;top:50%;right:6px;transform:translateY(-50%);padding:2px 6px;font-size:16px;background:transparent;border:none;cursor:pointer">🔍</button>
+          <label for="in-code">품번 (입력 시 루트/규격 자동 조회)</label>
+          <div class="input-icon-wrap">
+            <input type="text" id="in-code" placeholder="예: A11W000020" class="input-with-icon" oninput="onInboundCodeInput('in')">
+            <button type="button" onclick="searchPrevInbound()" title="품번으로 검색" class="input-icon-btn">🔍</button>
           </div>
         </div>
         <div>
-          <label>품목명</label>
+          <label for="in-name">품목명</label>
           <input type="text" id="in-name" placeholder="품목명">
         </div>
       </div>
-      <div id="in-search-list" style="display:none;background:var(--card);border:1px solid var(--border2);border-radius:var(--r-md);margin-top:4px;max-height:200px;overflow-y:auto"></div>
+      <div id="in-search-list" class="search-dropdown" style="display:none"></div>
 
-      <!-- 보유 중인 루트번호(Lot) 추천 목록 -->
-      <div id="in-lot-suggest-wrap" style="display:none;margin-top:8px">
-        <div style="font-size:12px;color:var(--txt2)">💡 현재 보유 중인 루트번호 (탭하면 자동 입력):</div>
+      <div id="in-lot-suggest-wrap" class="lot-suggest-wrap" style="display:none">
+        <div class="lot-suggest-title">💡 현재 보유 중인 루트번호 (탭하면 자동 입력):</div>
         <div id="in-lot-chips" class="lot-chips"></div>
       </div>
 
-      <!-- 카테고리 (사각캡, 필름 추가) -->
       <label>카테고리</label>
       <input type="hidden" id="in-cat">
-      <div id="in-cat-normal" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:6px">
+      <div id="in-cat-normal" class="cat-grid-4">
         <div class="cat-choice" data-p="in" data-cat="카톤" onclick="pickCat('in','카톤')">카톤</div>
         <div class="cat-choice" data-p="in" data-cat="인박스" onclick="pickCat('in','인박스')">인박스</div>
         <div class="cat-choice" data-p="in" data-cat="단상자" onclick="pickCat('in','단상자')">단상자</div>
@@ -366,35 +336,32 @@
         <div class="cat-choice" data-p="in" data-cat="튜브" onclick="pickCat('in','튜브')">튜브</div>
         <div class="cat-choice" data-p="in" data-cat="사급제품" onclick="pickCat('in','사급제품')">사급제품</div>
       </div>
-      <div id="in-cat-fabric" style="display:none;grid-template-columns:1fr 1fr;gap:6px">
+      <div id="in-cat-fabric" class="cat-grid-2" style="display:none">
         <div class="cat-choice" data-p="in" data-cat="원단" onclick="pickCat('in','원단')">원단</div>
         <div class="cat-choice" data-p="in" data-cat="손발원단" onclick="pickCat('in','손발원단')">손발원단</div>
       </div>
 
-      <!-- [일반 품목 수량 영역] -->
       <div id="in-qty-normal">
         <div class="row3">
-          <div><label>루트번호 (Lot)</label><input type="text" id="in-lot" placeholder="예: GE141D"></div>
-          <div><label>수량 (개)</label><input type="number" id="in-qty" min="0" placeholder="0"></div>
-          <div><label>PO 번호</label><input type="text" id="in-po" placeholder="PO-2024"></div>
+          <div><label for="in-lot">루트번호 (Lot)</label><input type="text" id="in-lot" placeholder="예: GE141D"></div>
+          <div><label for="in-qty">수량 (개)</label><input type="number" id="in-qty" min="0" placeholder="0"></div>
+          <div><label for="in-po">PO 번호</label><input type="text" id="in-po" placeholder="PO-2024"></div>
         </div>
       </div>
 
-      <!-- [원단 품목 수량 & 규격 영역] -->
       <div id="in-qty-fabric" style="display:none">
         <label>원단 관리 단위 선택</label>
         <input type="hidden" id="in-fabric-unit" value="roll">
-        <div class="row4" style="margin-bottom:6px">
+        <div class="row4 unit-row">
           <div class="funit-btn on" data-p="in" data-u="roll" onclick="setFabricUnit('in','roll')">롤 + KG</div>
           <div class="funit-btn" data-p="in" data-u="set" onclick="setFabricUnit('in','set')">SET</div>
           <div class="funit-btn" data-p="in" data-u="m" onclick="setFabricUnit('in','m')">길이(M)</div>
           <div class="funit-btn" data-p="in" data-u="ea" onclick="setFabricUnit('in','ea')">개수</div>
         </div>
 
-        <label>루트번호 (Lot)</label>
+        <label for="in-lot-fabric">루트번호 (Lot)</label>
         <input type="text" id="in-lot-fabric" placeholder="예: GE141D">
 
-        <!-- 1) 롤 + KG 연동형 (규격 계산기 포함) -->
         <div id="in-fbox-roll">
           <label>원단 규격 (가로 × 세로 × 길이 ÷ 1,000,000 = 1롤 무게)</label>
           <div class="row3">
@@ -402,49 +369,50 @@
             <div><input type="number" id="in-spec-l" step="any" placeholder="예: 195" oninput="calcFabricWeight('in')"></div>
             <div><input type="number" id="in-spec-m" step="any" placeholder="예: 2500" oninput="calcFabricWeight('in')"></div>
           </div>
-          <div id="in-unit-weight-tip" style="font-size:12px;color:var(--blue);margin-top:4px;font-weight:600">1롤당 무게: 규격을 입력하면 자동 계산됩니다</div>
-          <input type="hidden" id="in-unit-weight" value="0">
+          <div id="in-unit-weight-tip" class="calc-tip">1롤당 무게: 규격을 입력하면 자동 계산됩니다</div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="in-update-default-spec" class="check-input-sm">
+            <span>이 규격을 이 품번의 기본(평균) 규격으로도 업데이트</span>
+          </label>
 
-          <div class="row2" style="margin-top:4px">
+          <div class="row2">
             <div>
-              <label>입고 롤 수</label>
+              <label for="in-rolls">입고 롤 수</label>
               <input type="number" id="in-rolls" min="0" step="any" placeholder="예: 468" oninput="calcFabricWeight('in')">
             </div>
             <div>
-              <label>총 무게 (kg, 자동계산/수정가능)</label>
+              <label for="in-weight">총 무게 (kg, 자동계산/수정가능)</label>
               <input type="number" id="in-weight" min="0" step="any" placeholder="0.0">
             </div>
           </div>
         </div>
 
-        <!-- 2) SET / 길이(M) / 개수 전용 입력칸 -->
         <div id="in-fbox-other" style="display:none">
-          <label id="in-fbox-other-label">수량</label>
+          <label id="in-fbox-other-label" for="in-fabric-other-qty">수량</label>
           <input type="number" id="in-fabric-other-qty" min="0" step="any" placeholder="0">
         </div>
 
+        <input type="hidden" id="in-unit-weight" value="0">
         <input type="hidden" id="in-meters" value="0">
         <input type="hidden" id="in-route" value="">
       </div>
 
       <div class="row3">
-        <div><label>담당자</label><input type="text" id="in-person" readonly style="background:var(--border);color:var(--txt2)"></div>
-        <div><label>입고일</label><input type="date" id="in-date"></div>
-        <div><label>비고</label><input type="text" id="in-note" placeholder="선택"></div>
+        <div><label for="in-person">담당자</label><input type="text" id="in-person" readonly class="readonly-input"></div>
+        <div><label for="in-date">입고일</label><input type="date" id="in-date"></div>
+        <div><label for="in-note">비고</label><input type="text" id="in-note" placeholder="선택"></div>
       </div>
 
-      <button id="btn-submit-in" class="btn btn-dark">입고 등록</button>
-      <button type="button" class="btn btn-light" onclick="clearInboundForm()" style="margin-top:6px">＋ 새 품목 (전체 초기화)</button>
+      <button type="button" id="btn-submit-in" class="btn btn-dark">입고 등록</button>
+      <button type="button" class="btn btn-light btn-sub" onclick="clearInboundForm()">＋ 새 품목 (전체 초기화)</button>
     </div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [2] 불출 탭 (자재팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-dispatch" class="section">
+  <!-- [2] 불출 처리 탭 -->
+  <section id="sec-dispatch" class="section">
     <div class="card" id="dp-step1">
-      <label style="margin-top:0;font-size:14px;font-weight:600;color:var(--txt)">카테고리 (선택)</label>
-      <div id="dp-cat-filter" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:6px;margin:8px 0 14px">
+      <label class="card-label-top">카테고리 (선택)</label>
+      <div id="dp-cat-filter" class="dp-cat-grid">
         <div class="dp-cat-btn on" data-cat="" onclick="pickDpCat(this,'')">전체</div>
         <div class="dp-cat-btn" data-cat="카톤" onclick="pickDpCat(this,'카톤')">카톤</div>
         <div class="dp-cat-btn" data-cat="단상자" onclick="pickDpCat(this,'단상자')">단상자</div>
@@ -457,21 +425,21 @@
         <div class="dp-cat-btn" data-cat="원단" onclick="pickDpCat(this,'원단')">원단</div>
         <div class="dp-cat-btn" data-cat="손발원단" onclick="pickDpCat(this,'손발원단')">손발원단</div>
       </div>
-      <label style="font-size:14px;font-weight:600;color:var(--txt)">품번 끝자리 입력</label>
-      <p style="font-size:12px;color:var(--txt2);margin-bottom:10px">예: 0020 입력하면 <b>0020으로 끝나는</b> 품목만 나와요</p>
+      <label for="dp-suffix">품번 끝자리 입력</label>
+      <p class="field-help">예: 0020 입력하면 <b>0020으로 끝나는</b> 품목만 나와요</p>
       <input type="text" id="dp-suffix" placeholder="끝자리 입력 (예: 0020)" maxlength="12">
-      <button type="button" class="btn btn-dark" onclick="searchBySuffix()" style="margin-top:8px">검색</button>
+      <button type="button" class="btn btn-dark btn-sub" onclick="searchBySuffix()">검색</button>
     </div>
 
     <div id="dp-step2" style="display:none">
       <div class="card">
-        <p style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--txt)">해당 품목을 선택하세요</p>
+        <p class="step-title">해당 품목을 선택하세요</p>
         <div id="dp-item-list"></div>
       </div>
     </div>
 
     <div id="dp-step3" style="display:none">
-      <div id="dp-selected-card" class="card" style="background:var(--blue-bg);border-color:var(--blue)">
+      <div id="dp-selected-card" class="card selected-highlight">
         <div id="dp-selected-info"></div>
       </div>
       <div id="dp-fifo-wrap"></div>
@@ -479,62 +447,58 @@
         <input type="hidden" id="dp-type-normal">
         <input type="hidden" id="dp-type-fabric">
 
-        <!-- 일반 및 단일수량(SET/M/개수/환입KG) 입력 영역 -->
         <div id="dp-qty-normal">
-          <label id="dp-qty-label" style="margin-top:0">불출 수량</label>
-          <div style="display:flex;gap:8px">
-            <input type="number" id="dp-qty" min="0" step="any" placeholder="0" style="flex:1">
-            <button id="btn-max" type="button" style="padding:9px 14px;font-size:13px;font-weight:600;background:#f3f4f6;border:1px solid var(--border2);border-radius:var(--r-md);cursor:pointer;white-space:nowrap">MAX</button>
+          <label id="dp-qty-label" for="dp-qty" class="card-label-top">불출 수량</label>
+          <div class="qty-max-row">
+            <input type="number" id="dp-qty" min="0" step="any" placeholder="0" class="flex-1">
+            <button id="btn-max" type="button" class="btn-max-inline">MAX</button>
           </div>
         </div>
 
-        <!-- 원단(롤+KG 연동형) 전용 입력 영역 -->
         <div id="dp-qty-fabric" style="display:none">
-          <div id="dp-uw-info" style="font-size:12px;color:var(--blue);font-weight:600;margin-bottom:6px"></div>
+          <div id="dp-uw-info" class="calc-tip"></div>
           <div class="row2">
             <div>
-              <label style="margin-top:0">불출 롤 수</label>
+              <label for="dp-rolls" class="card-label-top">불출 롤 수</label>
               <input type="number" id="dp-rolls" min="0" step="any" placeholder="0" oninput="onDpRollInput()">
             </div>
             <div>
-              <label style="margin-top:0">차감 무게 (kg, 자동계산)</label>
+              <label for="dp-weight" class="card-label-top">차감 무게 (kg, 자동계산)</label>
               <input type="number" id="dp-weight" min="0" step="any" placeholder="0.0">
             </div>
           </div>
           <input type="hidden" id="dp-meters" value="0">
-          <button id="btn-max-fabric" type="button" style="width:100%;margin-top:8px;padding:9px;font-size:13px;font-weight:600;background:#f3f4f6;border:1px solid var(--border2);border-radius:var(--r-md);cursor:pointer">MAX (선택 항목 전량)</button>
+          <button id="btn-max-fabric" type="button" class="btn-max-full">MAX (선택 항목 전량)</button>
         </div>
 
-        <label>담당자</label>
-        <input type="text" id="dp-person" readonly style="background:#f3f4f6;color:var(--txt2)">
+        <label for="dp-person">담당자</label>
+        <input type="text" id="dp-person" readonly class="readonly-input">
         <input type="hidden" id="dp-date">
-        <label>비고</label>
+        <label for="dp-note">비고</label>
         <input type="text" id="dp-note" placeholder="선택 입력">
-        <div style="display:flex;gap:10px;margin-top:12px">
-          <button id="btn-reset-dp" class="btn btn-light" style="flex:1;margin-top:0">다시 선택</button>
-          <button id="btn-submit-dp" class="btn btn-dark" style="flex:2;margin-top:0">불출 확정</button>
+        <div class="dp-action-row">
+          <button type="button" id="btn-reset-dp" class="btn btn-light flex-1 no-mt">다시 선택</button>
+          <button type="button" id="btn-submit-dp" class="btn btn-dark flex-2 no-mt">불출 확정</button>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [3] 환입 탭 (자재팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-hwanjip" class="section">
+  <!-- [3] 환입 등록 탭 -->
+  <section id="sec-hwanjip" class="section">
     <div class="card">
-      <p style="font-size:13px;color:var(--txt2);margin-bottom:12px">생산 라인에서 사용 후 남은 원자재를 창고로 돌려보낼 때</p>
+      <p class="field-help">생산 라인에서 사용 후 남은 원자재를 창고로 돌려보낼 때</p>
       <label>품목 유형</label>
       <div class="toggle">
         <div id="hj-type-normal" class="tbtn on">일반</div>
         <div id="hj-type-fabric" class="tbtn">원단</div>
       </div>
       <input type="file" id="ocr-file-hj" accept="image/*" style="display:none">
-      <button id="btn-ocr-camera-hj" class="btn btn-light" style="margin-bottom:4px">📷 식별표 촬영으로 자동 입력</button>
+      <button type="button" id="btn-ocr-camera-hj" class="btn btn-light btn-ocr">📷 식별표 촬영으로 자동 입력</button>
 
       <div class="row2">
         <div>
-          <label>창고</label>
+          <label for="hj-wh">창고</label>
           <select id="hj-wh">
             <option value="">선택하세요</option>
             <option value="D">D창고</option>
@@ -543,7 +507,7 @@
           </select>
         </div>
         <div>
-          <label>보관 방식</label>
+          <label for="hj-st">보관 방식</label>
           <select id="hj-st">
             <option value="rack">렉 보관</option>
             <option value="floor">바닥 보관</option>
@@ -551,11 +515,10 @@
         </div>
       </div>
 
-      <!-- D창고 렉 보관 -->
       <div id="hj-rack-fields">
         <div class="row3">
           <div>
-            <label>구역 (A~F동)</label>
+            <label for="hj-zone">구역 (A~F동)</label>
             <select id="hj-zone">
               <option value="">-</option>
               <option value="A">A동</option><option value="B">B동</option><option value="C">C동</option>
@@ -563,7 +526,7 @@
             </select>
           </div>
           <div>
-            <label id="hj-rack-label">호수 (1~16호)</label>
+            <label for="hj-rn" id="hj-rack-label">호수 (1~16호)</label>
             <select id="hj-rn">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option><option>4</option>
@@ -573,7 +536,7 @@
             </select>
           </div>
           <div>
-            <label>층 (1~3층)</label>
+            <label for="hj-fl">층 (1~3층)</label>
             <select id="hj-fl">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option>
@@ -582,45 +545,42 @@
         </div>
       </div>
 
-      <!--D창고 바닥 보관: 1~3구역, 1~15열 -->
       <div id="hj-floor-fields" style="display:none">
         <div class="row2">
           <div>
-            <label>바닥 구역 (1~3구역)</label>
+            <label for="hj-d-fzone">바닥 구역 (1~3구역)</label>
             <select id="hj-d-fzone" onchange="updateLocPreview('hj')">
               <option value="">-</option>
               <option value="1">1구역</option><option value="2">2구역</option><option value="3">3구역</option>
             </select>
           </div>
           <div>
-            <label>열 번호 (1~15열)</label>
+            <label for="hj-d-fcol">열 번호 (1~13열)</label>
             <select id="hj-d-fcol" onchange="updateLocPreview('hj')">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
               <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
+              <option>11</option><option>12</option><option>13</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- 천막동 바닥 보관: A~D구역, 1~15열 -->
       <div id="hj-t-fields" style="display:none">
         <div class="row2">
           <div>
-            <label>천막 구역 (A~D구역)</label>
+            <label for="hj-t-zone">천막 구역 (A~D구역)</label>
             <select id="hj-t-zone" onchange="updateLocPreview('hj')">
               <option value="">-</option>
               <option value="A">A구역</option><option value="B">B구역</option><option value="C">C구역</option><option value="D">D구역</option>
             </select>
           </div>
           <div>
-            <label>열 번호 (1~15열)</label>
+            <label for="hj-col">열 번호 (1~10열)</label>
             <select id="hj-col" onchange="updateLocPreview('hj')">
               <option value="">-</option>
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
               <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
             </select>
           </div>
         </div>
@@ -630,28 +590,27 @@
 
       <div class="row2">
         <div>
-          <label>품번 (입력 시 루트 자동 조회)</label>
-          <div style="position:relative">
-            <input type="text" id="hj-code" placeholder="예: A11W000020" style="padding-right:38px" oninput="onInboundCodeInput('hj')">
-            <button type="button" onclick="searchPrevReturn()" title="품번으로 검색" style="position:absolute;top:50%;right:6px;transform:translateY(-50%);padding:2px 6px;font-size:16px;background:transparent;border:none;cursor:pointer">🔍</button>
+          <label for="hj-code">품번 (입력 시 루트 자동 조회)</label>
+          <div class="input-icon-wrap">
+            <input type="text" id="hj-code" placeholder="예: A11W000020" class="input-with-icon" oninput="onInboundCodeInput('hj')">
+            <button type="button" onclick="searchPrevReturn()" title="품번으로 검색" class="input-icon-btn">🔍</button>
           </div>
         </div>
         <div>
-          <label>품목명</label>
+          <label for="hj-name">품목명</label>
           <input type="text" id="hj-name" placeholder="품목명">
         </div>
       </div>
-      <div id="hj-search-list" style="display:none;background:var(--card);border:1px solid var(--border2);border-radius:var(--r-md);margin-top:4px;max-height:200px;overflow-y:auto"></div>
+      <div id="hj-search-list" class="search-dropdown" style="display:none"></div>
 
-      <!-- 보유 중인 루트번호(Lot) 추천 목록 -->
-      <div id="hj-lot-suggest-wrap" style="display:none;margin-top:8px">
-        <div style="font-size:12px;color:var(--txt2)">💡 현재 보유 중인 루트번호 (탭하면 자동 입력):</div>
+      <div id="hj-lot-suggest-wrap" class="lot-suggest-wrap" style="display:none">
+        <div class="lot-suggest-title">💡 현재 보유 중인 루트번호 (탭하면 자동 입력):</div>
         <div id="hj-lot-chips" class="lot-chips"></div>
       </div>
 
       <label>카테고리</label>
       <input type="hidden" id="hj-cat">
-      <div id="hj-cat-normal" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:6px">
+      <div id="hj-cat-normal" class="cat-grid-4">
         <div class="cat-choice" data-p="hj" data-cat="카톤" onclick="pickCat('hj','카톤')">카톤</div>
         <div class="cat-choice" data-p="hj" data-cat="인박스" onclick="pickCat('hj','인박스')">인박스</div>
         <div class="cat-choice" data-p="hj" data-cat="단상자" onclick="pickCat('hj','단상자')">단상자</div>
@@ -661,25 +620,23 @@
         <div class="cat-choice" data-p="hj" data-cat="튜브" onclick="pickCat('hj','튜브')">튜브</div>
         <div class="cat-choice" data-p="hj" data-cat="사급제품" onclick="pickCat('hj','사급제품')">사급제품</div>
       </div>
-      <div id="hj-cat-fabric" style="display:none;grid-template-columns:1fr 1fr;gap:6px">
+      <div id="hj-cat-fabric" class="cat-grid-2" style="display:none">
         <div class="cat-choice" data-p="hj" data-cat="원단" onclick="pickCat('hj','원단')">원단</div>
         <div class="cat-choice" data-p="hj" data-cat="손발원단" onclick="pickCat('hj','손발원단')">손발원단</div>
       </div>
 
-      <!-- 일반 환입 -->
       <div id="hj-qty-normal">
         <div class="row3">
-          <div><label>루트번호 (Lot)</label><input type="text" id="hj-lot" placeholder="예: GE141D"></div>
-          <div><label>수량 (개)</label><input type="number" id="hj-qty" min="0" placeholder="0"></div>
-          <div><label>PO 번호</label><input type="text" id="hj-po" placeholder="PO-2024"></div>
+          <div><label for="hj-lot">루트번호 (Lot)</label><input type="text" id="hj-lot" placeholder="예: GE141D"></div>
+          <div><label for="hj-qty">수량 (개)</label><input type="number" id="hj-qty" min="0" placeholder="0"></div>
+          <div><label for="hj-po">PO 번호</label><input type="text" id="hj-po" placeholder="PO-2024"></div>
         </div>
       </div>
 
-      <!-- 원단 환입 (기본 KG 환입 + SET/길이/개수 선택 가능) -->
       <div id="hj-qty-fabric" style="display:none">
         <label>원단 환입 단위 (일반 원단 환입은 KG, 손발원단 등은 해당 단위)</label>
         <input type="hidden" id="hj-fabric-unit" value="kg">
-        <div class="row4" style="margin-bottom:6px">
+        <div class="row4 unit-row">
           <div class="funit-btn on" data-p="hj" data-u="kg" onclick="setFabricUnit('hj','kg')">무게(KG)</div>
           <div class="funit-btn" data-p="hj" data-u="set" onclick="setFabricUnit('hj','set')">SET</div>
           <div class="funit-btn" data-p="hj" data-u="m" onclick="setFabricUnit('hj','m')">길이(M)</div>
@@ -687,11 +644,11 @@
         </div>
         <div class="row2">
           <div>
-            <label>루트번호 (Lot)</label>
+            <label for="hj-lot-fabric">루트번호 (Lot)</label>
             <input type="text" id="hj-lot-fabric" placeholder="예: GE141D">
           </div>
           <div>
-            <label id="hj-fabric-qty-label">환입 무게 (kg)</label>
+            <label id="hj-fabric-qty-label" for="hj-weight">환입 무게 (kg)</label>
             <input type="number" id="hj-weight" min="0" step="any" placeholder="0.0">
           </div>
         </div>
@@ -701,296 +658,274 @@
       </div>
 
       <div class="row3">
-        <div><label>담당자</label><input type="text" id="hj-person" readonly style="background:var(--border);color:var(--txt2)"></div>
-        <div><label>환입 날짜</label><input type="date" id="hj-date"></div>
-        <div><label>비고</label><input type="text" id="hj-note" placeholder="선택 입력"></div>
+        <div><label for="hj-person">담당자</label><input type="text" id="hj-person" readonly class="readonly-input"></div>
+        <div><label for="hj-date">환입 날짜</label><input type="date" id="hj-date"></div>
+        <div><label for="hj-note">비고</label><input type="text" id="hj-note" placeholder="선택 입력"></div>
       </div>
-      <button id="btn-submit-hj" class="btn btn-dark">환입 등록</button>
-      <button type="button" class="btn btn-light" onclick="clearReturnForm()" style="margin-top:6px">＋ 새 품목 (전체 초기화)</button>
+      <button type="button" id="btn-submit-hj" class="btn btn-dark">환입 등록</button>
+      <button type="button" class="btn btn-light btn-sub" onclick="clearReturnForm()">＋ 새 품목 (전체 초기화)</button>
     </div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [4] 재고 탭 (자재팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-stock" class="section">
-    <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:6px;margin-bottom:12px">
-      <button id="st-wh-all" class="tbtn on" onclick="setStockWh('all')">전체</button>
-      <button id="st-wh-D" class="tbtn" onclick="setStockWh('D')">D창고</button>
-      <button id="st-wh-T" class="tbtn" onclick="setStockWh('T')">천막동</button>
-      <button id="st-wh-O" class="tbtn" onclick="setStockWh('O')">사무동</button>
-      <button id="st-wh-hj" class="tbtn" onclick="setStockWh('hj')">환입재고</button>
+  <!-- [4] 재고 조회 탭 -->
+  <section id="sec-stock" class="section">
+    <div class="wh-filter-grid">
+      <button type="button" id="st-wh-all" class="tbtn on" onclick="setStockWh('all')">전체</button>
+      <button type="button" id="st-wh-D" class="tbtn" onclick="setStockWh('D')">D창고</button>
+      <button type="button" id="st-wh-T" class="tbtn" onclick="setStockWh('T')">천막동</button>
+      <button type="button" id="st-wh-O" class="tbtn" onclick="setStockWh('O')">사무동</button>
+      <button type="button" id="st-wh-hj" class="tbtn" onclick="setStockWh('hj')">환입재고</button>
     </div>
     <div class="cat-filter">
-      <button class="cat-btn on" data-cat="">전체</button>
-      <button class="cat-btn" data-cat="카톤">카톤</button>
-      <button class="cat-btn" data-cat="단상자">단상자</button>
-      <button class="cat-btn" data-cat="인박스">인박스</button>
-      <button class="cat-btn" data-cat="사각캡">사각캡</button>
-      <button class="cat-btn" data-cat="필름">필름</button>
-      <button class="cat-btn" data-cat="스티커">스티커</button>
-      <button class="cat-btn" data-cat="튜브">튜브</button>
-      <button class="cat-btn" data-cat="사급제품">사급제품</button>
-      <button class="cat-btn" data-cat="원단">원단</button>
-      <button class="cat-btn" data-cat="손발원단">손발원단</button>
-      <button class="cat-btn" data-cat="기타">기타</button>
+      <button type="button" class="cat-btn on" data-cat="">전체</button>
+      <button type="button" class="cat-btn" data-cat="카톤">카톤</button>
+      <button type="button" class="cat-btn" data-cat="단상자">단상자</button>
+      <button type="button" class="cat-btn" data-cat="인박스">인박스</button>
+      <button type="button" class="cat-btn" data-cat="사각캡">사각캡</button>
+      <button type="button" class="cat-btn" data-cat="필름">필름</button>
+      <button type="button" class="cat-btn" data-cat="스티커">스티커</button>
+      <button type="button" class="cat-btn" data-cat="튜브">튜브</button>
+      <button type="button" class="cat-btn" data-cat="사급제품">사급제품</button>
+      <button type="button" class="cat-btn" data-cat="원단">원단</button>
+      <button type="button" class="cat-btn" data-cat="손발원단">손발원단</button>
+      <button type="button" class="cat-btn" data-cat="기타">기타</button>
     </div>
-    <!-- 검색어 + 날짜별 입고/환입 재고 필터 -->
-    <div class="card" style="padding:12px;margin-bottom:12px">
+    <div class="card filter-card">
       <div class="row2">
-        <div class="search-wrap" style="margin-bottom:0">
+        <div class="search-wrap no-mb">
           <i class="ti ti-search s-ico"></i>
           <input type="text" id="st-q" placeholder="품목명, 품번, 위치, Lot 검색">
         </div>
-        <div style="display:flex;gap:6px;align-items:center">
+        <div class="date-filter-row">
           <input type="date" id="st-date" onchange="loadStock()" title="특정 날짜 입고/환입 재고만 보기">
-          <button type="button" onclick="document.getElementById('st-date').value='';loadStock()" style="padding:10px;border-radius:10px;border:1px solid var(--border2);background:var(--card);color:var(--txt2);cursor:pointer;white-space:nowrap;font-size:12px;font-weight:600">전체날짜</button>
+          <button type="button" onclick="document.getElementById('st-date').value='';loadStock()" class="btn-reset-date">전체날짜</button>
         </div>
       </div>
     </div>
     <div id="stock-list"></div>
-    <button id="btn-export" class="btn btn-light" style="margin-top:8px">📊 엑셀(CSV) 내보내기</button>
-  </div>
+    <button type="button" id="btn-export" class="btn btn-light btn-export">📊 엑셀(CSV) 내보내기</button>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [5] 이력 / 날짜별 조회 탭 (자재팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-history" class="section">
-    <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
-      <button class="hist-tab on" data-kind="out" style="padding:8px 16px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:#1a1a1a;color:#fff;cursor:pointer">불출 내역</button>
-      <button class="hist-tab" data-kind="in" style="padding:8px 16px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:var(--card);color:var(--txt2);cursor:pointer">입고 내역</button>
-      <button class="hist-tab" data-kind="hwanjip" style="padding:8px 16px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:var(--card);color:var(--txt2);cursor:pointer">환입 내역</button>
-      <button class="hist-tab" data-kind="transfer" style="padding:8px 16px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:var(--card);color:var(--txt2);cursor:pointer">전산완료</button>
+  <!-- [5] 이력 / 날짜별 조회 탭 -->
+  <section id="sec-history" class="section">
+    <div class="pill-tab-row">
+      <button type="button" class="hist-tab on" data-kind="out">불출 내역</button>
+      <button type="button" class="hist-tab" data-kind="in">입고 내역</button>
+      <button type="button" class="hist-tab" data-kind="hwanjip">환입 내역</button>
+      <button type="button" class="hist-tab" data-kind="transfer">전산완료</button>
     </div>
     <div class="stats">
       <div class="stat"><div class="stat-l">전체 불출 누적</div><div class="stat-v" id="hs-total">0</div></div>
       <div class="stat"><div class="stat-l">선택 날짜/조건 건수</div><div class="stat-v" id="hs-filtered">0</div></div>
     </div>
-    <div class="card" style="padding:12px 16px;margin-bottom:12px">
+    <div class="card filter-card">
       <div class="row2">
         <div>
-          <label style="margin-top:0">📅 날짜 선택 (비우면 전체 날짜)</label>
-          <div style="display:flex;gap:6px">
-            <input type="date" id="hs-date" style="flex:1">
-            <button type="button" onclick="document.getElementById('hs-date').value='';loadHistory()" style="padding:0 10px;border-radius:10px;border:1px solid var(--border2);background:var(--card);color:var(--txt2);font-size:12px;font-weight:600;cursor:pointer">전체</button>
+          <label for="hs-date" class="card-label-top">📅 날짜 선택 (비우면 전체 날짜)</label>
+          <div class="date-filter-row">
+            <input type="date" id="hs-date" class="flex-1">
+            <button type="button" onclick="document.getElementById('hs-date').value='';loadHistory()" class="btn-reset-date">전체</button>
           </div>
         </div>
         <div>
-          <label style="margin-top:0">🔍 품번 끝자리 검색</label>
+          <label for="hs-code" class="card-label-top">🔍 품번 끝자리 검색</label>
           <input type="text" id="hs-code" placeholder="예: 0020">
         </div>
       </div>
     </div>
     <div id="history-list"></div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [6] 불출 요청 관리 탭 (자재팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-req-manage" class="section">
+  <!-- [6] 불출 요청 관리 탭 -->
+  <section id="sec-req-manage" class="section">
     <div class="stats">
-      <div class="stat"><div class="stat-l">대기 중</div><div class="stat-v" id="rm-pending" style="color:#dc2626">0</div></div>
+      <div class="stat"><div class="stat-l">대기 중</div><div class="stat-v text-danger" id="rm-pending">0</div></div>
       <div class="stat"><div class="stat-l">오늘 확정</div><div class="stat-v" id="rm-confirmed">0</div></div>
     </div>
-    <div class="card" style="padding:12px 16px;margin-bottom:10px">
-      <label style="margin-top:0">날짜 선택 (기본: 오늘)</label>
+    <div class="card filter-card">
+      <label for="rm-date" class="card-label-top">날짜 선택 (기본: 오늘)</label>
       <input type="date" id="rm-date">
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto">
-      <button class="req-tab on" data-status="pending" style="padding:7px 14px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:#1a1a1a;color:#fff;cursor:pointer;white-space:nowrap">대기중</button>
-      <button class="req-tab" data-status="confirmed" style="padding:7px 14px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:var(--card);color:var(--txt2);cursor:pointer;white-space:nowrap">확정</button>
-      <button class="req-tab" data-status="rejected" style="padding:7px 14px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:var(--card);color:var(--txt2);cursor:pointer;white-space:nowrap">반려</button>
-      <button class="req-tab" data-status="completed" style="padding:7px 14px;font-size:13px;font-weight:600;border:1px solid #d1d5db;border-radius:20px;background:var(--card);color:var(--txt2);cursor:pointer;white-space:nowrap">전산완료</button>
+    <div class="pill-tab-row nowrap-scroll">
+      <button type="button" class="req-tab on" data-status="pending">대기중</button>
+      <button type="button" class="req-tab" data-status="confirmed">확정</button>
+      <button type="button" class="req-tab" data-status="rejected">반려</button>
+      <button type="button" class="req-tab" data-status="completed">전산완료</button>
     </div>
     <div id="req-manage-list"></div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [7] 불출 신청 탭 (생산팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-req-apply" class="section">
+  <!-- [7] 불출 신청 탭 -->
+  <section id="sec-req-apply" class="section">
     <div class="card" id="ra-step1">
-      <label style="margin-top:0;font-size:14px;font-weight:600;color:var(--txt)">품번 끝자리 입력</label>
-      <p style="font-size:12px;color:var(--txt2);margin-bottom:10px">예: 0017 입력하면 해당 품목 목록이 나와요</p>
+      <label for="ra-suffix" class="card-label-top">품번 끝자리 입력</label>
+      <p class="field-help">예: 0017 입력하면 해당 품목 목록이 나와요</p>
       <input type="text" id="ra-suffix" placeholder="끝자리 입력 (예: 0017)" maxlength="8">
     </div>
     <div id="ra-step2" style="display:none">
       <div class="card">
-        <p style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--txt)">해당 품목을 선택하세요</p>
+        <p class="step-title">해당 품목을 선택하세요</p>
         <div id="ra-item-list"></div>
       </div>
     </div>
     <div id="ra-step3" style="display:none">
-      <div class="card" style="background:var(--blue-bg);border-color:var(--blue)">
+      <div class="card selected-highlight">
         <div id="ra-selected-info"></div>
       </div>
       <div id="ra-fifo-wrap"></div>
       <div class="card">
-        <label style="margin-top:0">배달 위치</label>
-        <div class="row3" style="margin-bottom:12px">
-          <div id="ra-dest-1" onclick="selectRaDest('본사 2층')" style="padding:11px;font-size:14px;font-weight:600;border:2px solid #1a1a1a;border-radius:8px;cursor:pointer;text-align:center;background:#1a1a1a;color:#fff">본사 2층</div>
-          <div id="ra-dest-2" onclick="selectRaDest('본사 3층')" style="padding:11px;font-size:14px;font-weight:600;border:2px solid var(--border2);border-radius:8px;cursor:pointer;text-align:center;background:var(--card);color:var(--txt2)">본사 3층</div>
-          <div id="ra-dest-3" onclick="selectRaDest('주향')" style="padding:11px;font-size:14px;font-weight:600;border:2px solid var(--border2);border-radius:8px;cursor:pointer;text-align:center;background:var(--card);color:var(--txt2)">주향</div>
+        <label class="card-label-top">배달 위치</label>
+        <div class="row3 dest-row">
+          <div id="ra-dest-1" class="dest-choice selected" onclick="selectRaDest('본사 2층')">본사 2층</div>
+          <div id="ra-dest-2" class="dest-choice" onclick="selectRaDest('본사 3층')">본사 3층</div>
+          <div id="ra-dest-3" class="dest-choice" onclick="selectRaDest('주향')">주향</div>
         </div>
         <input type="hidden" id="ra-floor" value="본사 2층">
-        <label>신청 수량</label>
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
-          <input type="number" id="ra-qty" min="1" placeholder="0" style="flex:1">
-          <button id="ra-max-btn" type="button" onclick="setRaMax()" style="display:none;padding:9px 14px;font-size:13px;font-weight:600;background:#f3f4f6;border:1px solid var(--border2);border-radius:var(--r-md);cursor:pointer;white-space:nowrap">MAX</button>
+        <label for="ra-qty">신청 수량</label>
+        <div class="qty-max-row">
+          <input type="number" id="ra-qty" min="1" placeholder="0" class="flex-1">
+          <button id="ra-max-btn" type="button" onclick="setRaMax()" class="btn-max-inline" style="display:none">MAX</button>
         </div>
-        <div id="ra-max-hint" style="font-size:12px;color:var(--txt2);margin-bottom:8px"></div>
-        <label>필요 날짜</label>
+        <div id="ra-max-hint" class="calc-tip-muted"></div>
+        <label for="ra-date">필요 날짜</label>
         <input type="date" id="ra-date">
-        <label>비고</label>
+        <label for="ra-note">비고</label>
         <input type="text" id="ra-note" placeholder="선택 입력">
-        <button id="btn-submit-ra" class="btn btn-dark">불출 신청</button>
-        <button id="btn-reset-ra" class="btn btn-light">다시 선택</button>
+        <button type="button" id="btn-submit-ra" class="btn btn-dark">불출 신청</button>
+        <button type="button" id="btn-reset-ra" class="btn btn-light">다시 선택</button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [8] 신청 현황 탭 (생산팀)
-  ══════════════════════════════════════ -->
-  <div id="sec-req-status" class="section">
-    <p style="font-size:13px;color:var(--txt2);margin-bottom:12px;padding:0 4px">내가 신청한 불출 목록입니다</p>
+  <!-- [8] 신청 현황 탭 -->
+  <section id="sec-req-status" class="section">
+    <p class="field-help">내가 신청한 불출 목록입니다</p>
     <div id="req-status-list"></div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [9] 재고 현황 탭 (생산팀 - 읽기 전용)
-  ══════════════════════════════════════ -->
-  <div id="sec-prod-stock" class="section">
+  <!-- [9] 재고 현황 탭 (생산팀 읽기 전용) -->
+  <section id="sec-prod-stock" class="section">
     <div class="stats">
       <div class="stat"><div class="stat-l">전체 입고</div><div class="stat-v" id="ps-total">0</div></div>
       <div class="stat"><div class="stat-l">오늘 입고</div><div class="stat-v" id="ps-today">0</div></div>
     </div>
     <div class="cat-filter">
-      <button class="ps-cat-btn on" data-cat="">전체</button>
-      <button class="ps-cat-btn" data-cat="카톤">카톤</button>
-      <button class="ps-cat-btn" data-cat="단상자">단상자</button>
-      <button class="ps-cat-btn" data-cat="인박스">인박스</button>
-      <button class="ps-cat-btn" data-cat="사각캡">사각캡</button>
-      <button class="ps-cat-btn" data-cat="필름">필름</button>
-      <button class="ps-cat-btn" data-cat="스티커">스티커</button>
-      <button class="ps-cat-btn" data-cat="튜브">튜브</button>
-      <button class="ps-cat-btn" data-cat="사급제품">사급제품</button>
-      <button class="ps-cat-btn" data-cat="원단">원단</button>
-      <button class="ps-cat-btn" data-cat="손발원단">손발원단</button>
-      <button class="ps-cat-btn" data-cat="기타">기타</button>
+      <button type="button" class="ps-cat-btn on" data-cat="">전체</button>
+      <button type="button" class="ps-cat-btn" data-cat="카톤">카톤</button>
+      <button type="button" class="ps-cat-btn" data-cat="단상자">단상자</button>
+      <button type="button" class="ps-cat-btn" data-cat="인박스">인박스</button>
+      <button type="button" class="ps-cat-btn" data-cat="사각캡">사각캡</button>
+      <button type="button" class="ps-cat-btn" data-cat="필름">필름</button>
+      <button type="button" class="ps-cat-btn" data-cat="스티커">스티커</button>
+      <button type="button" class="ps-cat-btn" data-cat="튜브">튜브</button>
+      <button type="button" class="ps-cat-btn" data-cat="사급제품">사급제품</button>
+      <button type="button" class="ps-cat-btn" data-cat="원단">원단</button>
+      <button type="button" class="ps-cat-btn" data-cat="손발원단">손발원단</button>
+      <button type="button" class="ps-cat-btn" data-cat="기타">기타</button>
     </div>
     <div class="search-wrap">
       <i class="ti ti-search s-ico"></i>
       <input type="text" id="ps-q" placeholder="품목명, 품번 검색">
     </div>
     <div id="prod-stock-list"></div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [10] 직원 관리 탭 (운영자 전용)
-  ══════════════════════════════════════ -->
-  <div id="sec-admin" class="section">
+  <!-- [10] 직원 관리 탭 -->
+  <section id="sec-admin" class="section">
     <div class="stats">
       <div class="stat"><div class="stat-l">전체 직원</div><div class="stat-v" id="admin-total">0</div></div>
-      <div class="stat"><div class="stat-l">승인 대기</div><div class="stat-v" id="admin-pending" style="color:#dc2626">0</div></div>
+      <div class="stat"><div class="stat-l">승인 대기</div><div class="stat-v text-danger" id="admin-pending">0</div></div>
     </div>
-    <div class="card" style="padding:6px 14px">
+    <div class="card list-card">
       <div id="admin-list"><div class="loading">불러오는 중...</div></div>
     </div>
-    <div class="card" style="border:1px solid #fca5a5 !important;margin-top:8px">
-      <p style="font-size:13px;font-weight:600;color:#dc2626;margin-bottom:4px">⚠️ 위험 구역</p>
-      <p style="font-size:12px;color:var(--txt2);margin-bottom:12px">전체 재고 데이터를 삭제합니다. 복구 불가능합니다.</p>
-      <button id="btn-reset-data" class="btn" style="background:#dc2626;color:#fff">전체 데이터 초기화</button>
+    <div class="card danger-zone-card">
+      <p class="danger-zone-title">⚠️ 위험 구역</p>
+      <p class="field-help">전체 재고 데이터를 삭제합니다. 복구 불가능합니다.</p>
+      <button type="button" id="btn-reset-data" class="btn btn-danger">전체 데이터 초기화</button>
     </div>
-  </div>
+  </section>
 
-  <!-- ══════════════════════════════════════
-    [11] 품목 카탈로그 관리 (운영자 + 관리자)
-  ══════════════════════════════════════ -->
-  <div id="sec-catalog" class="section">
-    <div class="search-wrap" style="margin-bottom:10px">
+  <!-- [11] 품목 카탈로그 관리 탭 -->
+  <section id="sec-catalog" class="section">
+    <div class="search-wrap">
       <i class="ti ti-search s-ico"></i>
       <input type="text" id="cat-search" placeholder="품번 또는 품목명 검색" oninput="loadCatalog()">
     </div>
-    <p style="font-size:12px;color:var(--txt2);margin:0 2px 10px">품번별 기본 정보와 원단 규격(가로×세로×길이)을 수정하거나 삭제할 수 있습니다.</p>
-    <div class="card" style="padding:6px 14px">
+    <p class="field-help">품번별 기본 정보와 원단 규격(가로×세로×길이)을 수정하거나 삭제할 수 있습니다.</p>
+    <div class="card list-card">
       <div id="catalog-list"><div class="loading">불러오는 중...</div></div>
     </div>
-  </div>
+  </section>
 
-<!-- ══════════════════════════════════════
-    [12] SAP(본사) vs MWS(화성공장) 재고 대조 탭
-  ══════════════════════════════════════ -->
-  <div id="sec-reconcile" class="section">
+  <!-- [12] SAP vs MWS 재고 대조 탭 -->
+  <section id="sec-reconcile" class="section">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h3 style="font-size:17px;font-weight:800;color:var(--txt)">📊 SAP(본사) vs MWS(화성공장) 재고 대조</h3>
-      </div>
-      <p style="font-size:13.5px;color:var(--txt2);margin-bottom:14px">
+      <h3 class="section-heading">📊 SAP(본사) vs MWS(화성공장) 재고 대조</h3>
+      <p class="field-help">
         SAP(본사) CSV 원본을 그대로 올리면 <b>같은 품번의 수량을 자동 합산</b>하여 MWS(화성공장) 재고와 비교합니다.
       </p>
 
       <div class="row2">
         <div>
-          <label style="margin-top:0">1. SAP(본사) CSV (필수)</label>
-          <input type="file" id="rec-hq-file" accept=".csv" style="background:var(--bg)">
+          <label for="rec-hq-file" class="card-label-top">1. SAP(본사) CSV (필수)</label>
+          <input type="file" id="rec-hq-file" accept=".csv">
         </div>
         <div>
-          <label style="margin-top:0">2. MWS(화성공장) CSV 직접 비교 (선택·인수인계용)</label>
-          <input type="file" id="rec-mws-file" accept=".csv" style="background:var(--bg)">
-          <div style="font-size:12px;color:var(--txt2);margin-top:4px">※ 비워두면 현재 MWS(화성공장) 실시간 재고와 자동 비교됩니다.</div>
+          <label for="rec-mws-file" class="card-label-top">2. MWS(화성공장) CSV 직접 비교 (선택·인수인계용)</label>
+          <input type="file" id="rec-mws-file" accept=".csv">
+          <div class="calc-tip-muted">※ 비워두면 현재 MWS(화성공장) 실시간 재고와 자동 비교됩니다.</div>
         </div>
       </div>
 
-      <button type="button" id="btn-run-reconcile" class="btn btn-dark" onclick="runReconcile()" style="margin-top:14px">
+      <button type="button" id="btn-run-reconcile" class="btn btn-dark btn-sub" onclick="runReconcile()">
         🔍 재고 자동 대조 실행
       </button>
     </div>
 
-    <!-- 대조 결과 영역 -->
     <div id="rec-result-area" style="display:none">
-      <div id="rec-source-badge" style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:8px;padding:0 4px"></div>
+      <div id="rec-source-badge" class="rec-source-badge"></div>
 
-      <!-- 요약 카드 4개 -->
       <div class="rec-summary-grid">
         <div class="rec-stat-card on" data-filter="all" onclick="filterReconcile('all', this)">
           <div class="rec-stat-title">전체 품번</div>
           <div class="rec-stat-num" id="rec-cnt-all">0</div>
         </div>
         <div class="rec-stat-card" data-filter="diff" onclick="filterReconcile('diff', this)">
-          <div class="rec-stat-title" style="color:#d97706">차이 발생 (전체)</div>
-          <div class="rec-stat-num" id="rec-cnt-diff" style="color:#d97706">0</div>
+          <div class="rec-stat-title warn">차이 발생 (전체)</div>
+          <div class="rec-stat-num warn" id="rec-cnt-diff">0</div>
         </div>
         <div class="rec-stat-card" data-filter="short" onclick="filterReconcile('short', this)">
-          <div class="rec-stat-title" style="color:#dc2626">SAP(본사)가 더 많음</div>
-          <div class="rec-stat-num" id="rec-cnt-short" style="color:#dc2626">0</div>
+          <div class="rec-stat-title danger">SAP(본사)가 더 많음</div>
+          <div class="rec-stat-num danger" id="rec-cnt-short">0</div>
         </div>
         <div class="rec-stat-card" data-filter="over" onclick="filterReconcile('over', this)">
-          <div class="rec-stat-title" style="color:#2563eb">MWS(화성공장)가 더 많음</div>
-          <div class="rec-stat-num" id="rec-cnt-over" style="color:#2563eb">0</div>
+          <div class="rec-stat-title info">MWS(화성공장)가 더 많음</div>
+          <div class="rec-stat-num info" id="rec-cnt-over">0</div>
         </div>
       </div>
 
-      <!-- 검색 & CSV 다운로드 -->
-      <div class="card" style="padding:12px;margin-bottom:12px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input type="text" id="rec-search" placeholder="품번 또는 품목명 검색..." oninput="renderReconcileTable()" style="flex:1;min-width:180px">
-          <button type="button" class="btn btn-light" onclick="downloadReconcileCsv()" style="width:auto;margin-top:0;padding:10px 16px !important">
+      <div class="card filter-card">
+        <div class="rec-toolbar">
+          <input type="text" id="rec-search" placeholder="품번 또는 품목명 검색..." oninput="renderReconcileTable()" class="rec-search-input">
+          <button type="button" class="btn btn-light btn-inline-auto" onclick="downloadReconcileCsv()">
             📥 대조 결과 CSV 저장
           </button>
         </div>
       </div>
 
-      <!-- 비교 결과 테이블 -->
+      <div id="rec-cat-filters" class="rec-cat-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+
       <div class="rec-table-wrap">
         <table class="rec-table">
           <thead>
             <tr>
+              <th>카테고리</th>
               <th>품번</th>
               <th>품목명</th>
-              <th style="text-align:right">SAP (본사)</th>
-              <th style="text-align:right">MWS (화성공장)</th>
-              <th style="text-align:right">차이 수량</th>
+              <th class="num-col">SAP (본사)</th>
+              <th class="num-col">MWS (화성공장)</th>
+              <th class="num-col">차이 수량</th>
               <th>단위</th>
               <th>구분</th>
             </tr>
@@ -999,34 +934,32 @@
         </table>
       </div>
     </div>
-  </div>
+  </section>
 
-<!-- ══════════════════════════════════════
-    [13] 입고 대기 목록 & 파레트별 분할 적치 탭
-  ══════════════════════════════════════ -->
-  <div id="sec-pending" class="section">
+  <!-- [13] 입고 대기 목록 & 파레트별 분할 적치 탭 -->
+  <section id="sec-pending" class="section">
     <div class="card">
-      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px">📥 입고 대기 목록 (명세서 등록 & 파레트 분할 적치)</h3>
-      <p style="font-size:12.5px;color:var(--txt2);margin-bottom:12px">
-        거래명세서를 촬영하거나 수기로 예정을 등록한 뒤, 도착하는 <b>파레트 단위로 나눠서</b> 창고·위치에 적치할 수 있습니다.
+      <h3 class="section-heading">📥 입고 대기 목록 (명세서 등록 &amp; 파레트 분할 적치)</h3>
+      <p class="field-help">
+        거래명세서를 촬영하거나 수기로 예정을 등록한 뒤, 도착하는 <b>파레트 단위로 나눠서</b> 창고·위치에 적치할 수 있습니다. (공급업체·창고/위치는 변경 전까지 고정)
       </p>
 
       <input type="file" id="ocr-file-statement" accept="image/*" style="display:none" onchange="handleStatementOcr(event)">
-      <button type="button" id="btn-ocr-statement" class="btn btn-dark" onclick="document.getElementById('ocr-file-statement').click()" style="margin-bottom:12px">
+      <button type="button" id="btn-ocr-statement" class="btn btn-dark btn-ocr" onclick="document.getElementById('ocr-file-statement').click()">
         📷 거래명세서 촬영으로 일괄 대기 등록
       </button>
 
-      <details style="background:var(--bg);padding:10px 12px;border-radius:10px;border:1px solid var(--border)">
-        <summary style="font-size:13px;font-weight:700;cursor:pointer;color:var(--txt)">＋ 수기로 입고 대기 직접 추가</summary>
-        <div style="margin-top:10px">
+      <details class="manual-pending-box">
+        <summary class="manual-pending-summary">＋ 수기로 입고 대기 직접 추가</summary>
+        <div class="manual-pending-body">
           <div class="row2">
-            <div><label style="margin-top:0">품번</label><input type="text" id="pd-code" placeholder="예: G11P000013"></div>
-            <div><label style="margin-top:0">품목명</label><input type="text" id="pd-name" placeholder="품번 입력 시 자동완성"></div>
+            <div><label for="pd-code" class="card-label-top">품번</label><input type="text" id="pd-code" placeholder="예: G11P000013"></div>
+            <div><label for="pd-name" class="card-label-top">품목명</label><input type="text" id="pd-name" placeholder="품번 입력 시 자동완성"></div>
           </div>
           <div class="row3">
-            <div><label>총 예정 수량</label><input type="number" id="pd-qty" placeholder="예: 3840"></div>
+            <div><label for="pd-qty">총 예정 수량</label><input type="number" id="pd-qty" placeholder="예: 3840"></div>
             <div>
-              <label>단위</label>
+              <label for="pd-unit">단위</label>
               <select id="pd-unit">
                 <option value="개">개</option>
                 <option value="롤">롤</option>
@@ -1036,91 +969,87 @@
                 <option value="톤">톤</option>
               </select>
             </div>
-            <div><label>Lot No</label><input type="text" id="pd-lot" placeholder="선택"></div>
+            <div><label for="pd-lot">Lot No</label><input type="text" id="pd-lot" placeholder="선택"></div>
           </div>
           <div class="row2">
-            <div><label>공급업체</label><input type="text" id="pd-supplier" placeholder="선택"></div>
-            <div><label>입고 예정일</label><input type="date" id="pd-date"></div>
+            <div><label for="pd-supplier">공급업체 (고정 유지)</label><input type="text" id="pd-supplier" placeholder="입력 시 변경 전까지 고정"></div>
+            <div><label for="pd-date">입고 예정일</label><input type="date" id="pd-date"></div>
           </div>
-          <button type="button" class="btn btn-light" onclick="submitManualPending()" style="margin-top:10px">대기 목록에 추가</button>
+          <button type="button" class="btn btn-light btn-sub" onclick="submitManualPending()">대기 목록에 추가</button>
         </div>
       </details>
     </div>
 
     <div id="pending-list"></div>
-  </div>
+  </section>
 
-</div><!-- /.app -->
+</div><!-- /#main-app -->
 
-<!-- 홈 이동 확인 모달 -->
-<div id="home-confirm-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:2000;justify-content:center;align-items:center">
-  <div style="background:var(--card);border-radius:16px;padding:24px;width:calc(100% - 48px);max-width:320px;text-align:center">
-    <div style="font-size:32px;margin-bottom:12px">🏠</div>
-    <h3 style="font-size:16px;font-weight:700;color:var(--txt);margin-bottom:8px">홈으로 이동</h3>
-    <p style="font-size:13px;color:var(--txt2);margin-bottom:20px">홈 화면으로 돌아가시겠습니까?</p>
+<!-- =====================================================
+  공통 모달 및 토스트 영역
+===================================================== -->
+<div id="home-confirm-modal" class="modal-backdrop center" style="display:none">
+  <div class="modal-card modal-sm text-center">
+    <div class="modal-emoji">🏠</div>
+    <h3 class="modal-title">홈으로 이동</h3>
+    <p class="modal-desc">홈 화면으로 돌아가시겠습니까?</p>
     <div class="row2">
-      <button id="btn-home-cancel" style="padding:12px;background:var(--border);color:var(--txt);border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">취소</button>
-      <button id="btn-home-confirm" style="padding:12px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">홈으로</button>
+      <button type="button" id="btn-home-cancel" class="btn btn-light no-mt">취소</button>
+      <button type="button" id="btn-home-confirm" class="btn btn-primary no-mt">홈으로</button>
     </div>
   </div>
 </div>
 
-<!-- 데이터 초기화 확인 모달 -->
-<div id="reset-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:1000;justify-content:center;align-items:center">
-  <div style="background:#fff;border-radius:16px;padding:24px;width:calc(100% - 48px);max-width:380px">
-    <h3 style="font-size:16px;font-weight:700;color:#dc2626;margin-bottom:8px">⚠️ 전체 데이터 초기화</h3>
-    <p style="font-size:13px;color:var(--txt2);margin-bottom:16px">모든 재고 데이터가 삭제됩니다. 비밀번호를 입력해 확인하세요.</p>
-    <input type="password" id="reset-pw" placeholder="운영자 비밀번호" style="margin-bottom:12px">
-    <button id="btn-reset-confirm" class="btn" style="background:#dc2626;color:#fff;margin-top:0;margin-bottom:8px">삭제 확인</button>
-    <button id="btn-reset-cancel" class="btn btn-light" style="margin-top:0">취소</button>
+<div id="reset-modal" class="modal-backdrop center" style="display:none">
+  <div class="modal-card modal-sm">
+    <h3 class="modal-title danger">⚠️ 전체 데이터 초기화</h3>
+    <p class="modal-desc">모든 재고 데이터가 삭제됩니다. 비밀번호를 입력해 확인하세요.</p>
+    <input type="password" id="reset-pw" placeholder="운영자 비밀번호" class="mb-12">
+    <button type="button" id="btn-reset-confirm" class="btn btn-danger no-mt mb-8">삭제 확인</button>
+    <button type="button" id="btn-reset-cancel" class="btn btn-light no-mt">취소</button>
   </div>
 </div>
 
-<!-- 불출 확정 모달 (자재팀) -->
-<div id="confirm-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:1000;justify-content:center;align-items:flex-end">
-  <div style="background:#fff;border-radius:16px 16px 0 0;padding:20px 20px 32px;width:100%;max-width:480px;max-height:85vh;overflow-y:auto">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-      <h3 style="font-size:16px;font-weight:600">불출 확정</h3>
-      <button id="btn-confirm-cancel" style="background:none;border:none;font-size:20px;cursor:pointer;color:#6b7280">✕</button>
+<div id="confirm-modal" class="modal-backdrop bottom" style="display:none">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 class="modal-title">불출 확정</h3>
+      <button type="button" id="btn-confirm-cancel" class="modal-close">✕</button>
     </div>
-    <p style="font-size:12px;color:var(--txt2);margin-bottom:8px" id="confirm-modal-info"></p>
-    <div id="confirm-floor-info" style="display:none;background:#dbeafe;color:#1d4ed8;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:700;margin-bottom:14px"></div>
-    <p style="font-size:13px;font-weight:600;margin-bottom:8px">위치 선택 (탭해서 선택)</p>
-    <div id="confirm-fifo-list" style="margin-bottom:14px"></div>
-    <label>확정 수량 (수정 가능)</label>
-    <div style="display:flex;gap:8px;margin-bottom:16px">
-      <input type="number" id="confirm-qty" min="1" placeholder="수량" style="flex:1">
-      <button id="btn-confirm-max" type="button" onclick="setConfirmMax()" style="padding:11px 16px;font-size:13px;font-weight:600;background:#f3f4f6;border:1px solid var(--border2);border-radius:8px;cursor:pointer">MAX</button>
+    <p id="confirm-modal-info" class="modal-sub-info"></p>
+    <div id="confirm-floor-info" class="floor-banner" style="display:none"></div>
+    <p class="modal-section-label">위치 선택 (탭해서 선택)</p>
+    <div id="confirm-fifo-list" class="mb-14"></div>
+    <label for="confirm-qty">확정 수량 (수정 가능)</label>
+    <div class="qty-max-row mb-16">
+      <input type="number" id="confirm-qty" min="1" placeholder="수량" class="flex-1">
+      <button type="button" id="btn-confirm-max" onclick="setConfirmMax()" class="btn-max-inline">MAX</button>
     </div>
-    <button id="btn-confirm-ok" class="btn btn-dark">불출 확정</button>
+    <button type="button" id="btn-confirm-ok" class="btn btn-dark">불출 확정</button>
   </div>
 </div>
 
-<!-- 반려 모달 (자재팀) -->
-<div id="reject-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:1000;justify-content:center;align-items:center;padding:20px">
-  <div style="background:#fff;border-radius:16px;padding:24px;width:100%;max-width:380px">
-    <h3 style="font-size:16px;font-weight:600;margin-bottom:16px">반려 사유 입력</h3>
-    <input type="text" id="reject-reason" placeholder="반려 사유를 입력하세요" style="margin-bottom:16px">
-    <button id="btn-reject-ok" class="btn" style="background:#dc2626;color:#fff;margin-top:0;margin-bottom:8px">반려</button>
-    <button id="btn-reject-cancel" class="btn btn-light" style="margin-top:0">취소</button>
+<div id="reject-modal" class="modal-backdrop center" style="display:none">
+  <div class="modal-card modal-sm">
+    <h3 class="modal-title">반려 사유 입력</h3>
+    <input type="text" id="reject-reason" placeholder="반려 사유를 입력하세요" class="mb-16">
+    <button type="button" id="btn-reject-ok" class="btn btn-danger no-mt mb-8">반려</button>
+    <button type="button" id="btn-reject-cancel" class="btn btn-light no-mt">취소</button>
   </div>
 </div>
 
-<button class="theme-toggle" id="btn-theme" title="테마 변경">🌙</button>
-
-<!-- 빠른 위치 이동 전용 모달 -->
-<div id="move-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:flex-end">
-  <div style="background:var(--card);border-radius:16px 16px 0 0;padding:20px 20px 36px;width:100%;max-width:480px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h3 style="font-size:16px;font-weight:700">📍 자재 위치 이동</h3>
-      <button onclick="document.getElementById('move-modal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--txt2)">✕</button>
+<div id="move-modal" class="modal-backdrop bottom" style="display:none">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 class="modal-title">📍 자재 위치 이동</h3>
+      <button type="button" onclick="document.getElementById('move-modal').style.display='none'" class="modal-close">✕</button>
     </div>
-    <div id="move-item-title" style="font-size:14px;font-weight:600;color:var(--txt)"></div>
-    <div id="move-current-loc" style="font-size:12px;color:var(--blue);margin-top:4px;margin-bottom:12px;font-weight:600"></div>
+    <div id="move-item-title" class="modal-item-title"></div>
+    <div id="move-current-loc" class="modal-item-loc"></div>
 
     <div class="row2">
       <div>
-        <label>이동할 창고</label>
+        <label for="move-wh">이동할 창고 (고정 유지)</label>
         <select id="move-wh" onchange="onMoveWhChange()">
           <option value="D">D창고</option>
           <option value="T">천막동</option>
@@ -1128,7 +1057,7 @@
         </select>
       </div>
       <div>
-        <label>보관 방식</label>
+        <label for="move-st">보관 방식 (고정 유지)</label>
         <select id="move-st" onchange="onMoveStChange()">
           <option value="rack">렉 보관</option>
           <option value="floor">바닥 보관</option>
@@ -1136,10 +1065,10 @@
       </div>
     </div>
 
-    <div id="move-rack-fields" style="margin-top:8px">
+    <div id="move-rack-fields" class="mt-8">
       <div class="row3">
         <div>
-          <label>구역 (A~F동)</label>
+          <label for="move-zone">구역 (A~F동)</label>
           <select id="move-zone">
             <option value="">-</option>
             <option value="A">A동</option><option value="B">B동</option><option value="C">C동</option>
@@ -1147,7 +1076,7 @@
           </select>
         </div>
         <div>
-          <label>호수 (1~16호)</label>
+          <label for="move-rn">호수 (1~16호)</label>
           <select id="move-rn">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option><option>4</option>
@@ -1157,7 +1086,7 @@
           </select>
         </div>
         <div>
-          <label>층 (1~3층)</label>
+          <label for="move-fl">층 (1~3층)</label>
           <select id="move-fl">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option>
@@ -1166,74 +1095,72 @@
       </div>
     </div>
 
-    <div id="move-floor-fields" style="display:none;margin-top:8px">
+    <div id="move-floor-fields" class="mt-8" style="display:none">
       <div class="row2">
         <div>
-          <label>바닥 구역 (1~3구역)</label>
+          <label for="move-d-fzone">바닥 구역 (1~3구역)</label>
           <select id="move-d-fzone">
             <option value="">-</option>
             <option value="1">1구역</option><option value="2">2구역</option><option value="3">3구역</option>
           </select>
         </div>
         <div>
-          <label>열 번호 (1~15열)</label>
+          <label for="move-d-fcol">열 번호 (1~13열)</label>
           <select id="move-d-fcol">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
             <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-            <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
+            <option>11</option><option>12</option><option>13</option>
           </select>
         </div>
       </div>
     </div>
 
-    <div id="move-t-fields" style="display:none;margin-top:8px">
+    <div id="move-t-fields" class="mt-8" style="display:none">
       <div class="row2">
         <div>
-          <label>천막 구역 (A~D구역)</label>
+          <label for="move-t-zone">천막 구역 (A~D구역)</label>
           <select id="move-t-zone">
             <option value="">-</option>
             <option value="A">A구역</option><option value="B">B구역</option><option value="C">C구역</option><option value="D">D구역</option>
           </select>
         </div>
         <div>
-          <label>열 번호 (1~15열)</label>
+          <label for="move-col">열 번호 (1~10열)</label>
           <select id="move-col">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
             <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-            <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
           </select>
         </div>
       </div>
     </div>
 
-    <button type="button" onclick="saveMoveLocation()" class="btn btn-dark" style="margin-top:16px">위치 이동 완료</button>
+    <button type="button" onclick="saveMoveLocation()" class="btn btn-dark btn-sub">위치 이동 완료</button>
   </div>
 </div>
 
-<!-- 재고 수정 모달 -->
-<div id="edit-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:flex-end">
-  <div style="background:#fff;border-radius:16px 16px 0 0;padding:20px 20px 40px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="font-size:16px;font-weight:600" id="edit-title">항목 수정</h3>
-      <button id="edit-close" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--txt2)">✕</button>
+<div id="edit-modal" class="modal-backdrop bottom" style="display:none">
+  <div class="modal-sheet modal-sheet-tall">
+    <div class="modal-header">
+      <h3 class="modal-title" id="edit-title">항목 수정</h3>
+      <button type="button" id="edit-close" class="modal-close">✕</button>
     </div>
 
-    <label style="margin-top:0">등록 구분 (신규 입고 ↔ 환입 전환)</label>
-    <div class="row2" style="margin-bottom:10px">
+    <label class="card-label-top">등록 구분 (신규 입고 ↔ 환입 전환)</label>
+    <div class="row2 mb-10">
       <div id="edit-kind-in" class="tbtn on" onclick="setEditKind('in')">신규 입고</div>
       <div id="edit-kind-hwanjip" class="tbtn" onclick="setEditKind('hwanjip')">환입</div>
     </div>
 
     <div class="row2">
-      <div><label>품목명</label><input type="text" id="edit-name"></div>
-      <div><label>품번</label><input type="text" id="edit-code"></div>
+      <div><label for="edit-name">품목명</label><input type="text" id="edit-name"></div>
+      <div><label for="edit-code">품번</label><input type="text" id="edit-code"></div>
     </div>
     <div class="row2">
-      <div><label>루트번호 (Lot)</label><input type="text" id="edit-lot"></div>
+      <div><label for="edit-lot">루트번호 (Lot)</label><input type="text" id="edit-lot"></div>
       <div>
-        <label>카테고리</label>
+        <label for="edit-cat">카테고리</label>
         <select id="edit-cat">
           <option value="카톤">카톤</option>
           <option value="단상자">단상자</option>
@@ -1257,12 +1184,12 @@
     </div>
 
     <div id="edit-qty-normal">
-      <label>수량</label>
+      <label for="edit-qty">수량</label>
       <input type="number" id="edit-qty" min="0" step="any">
     </div>
 
     <div id="edit-qty-fabric" style="display:none">
-      <label>원단 단위</label>
+      <label for="edit-fabric-unit">원단 단위</label>
       <select id="edit-fabric-unit" onchange="onEditFabricUnitChange()">
         <option value="roll">롤 + KG</option>
         <option value="kg">무게(KG - 환입)</option>
@@ -1270,16 +1197,16 @@
         <option value="m">길이(M)</option>
         <option value="ea">개수</option>
       </select>
-      <div class="row3" style="margin-top:8px">
-        <div><label>롤 수 / 수량</label><input type="number" id="edit-rolls" min="0" step="any"></div>
-        <div><label>무게 (kg)</label><input type="number" id="edit-weight" min="0" step="any"></div>
-        <div><label>길이 (m)</label><input type="number" id="edit-meters" min="0" step="any"></div>
+      <div class="row3 mt-8">
+        <div><label for="edit-rolls">롤 수 / 수량</label><input type="number" id="edit-rolls" min="0" step="any"></div>
+        <div><label for="edit-weight">무게 (kg)</label><input type="number" id="edit-weight" min="0" step="any"></div>
+        <div><label for="edit-meters">길이 (m)</label><input type="number" id="edit-meters" min="0" step="any"></div>
       </div>
     </div>
 
     <div class="row2">
       <div>
-        <label>창고</label>
+        <label for="edit-wh">창고</label>
         <select id="edit-wh">
           <option value="D">D창고</option>
           <option value="T">천막동</option>
@@ -1287,7 +1214,7 @@
         </select>
       </div>
       <div>
-        <label>보관 방식</label>
+        <label for="edit-st">보관 방식</label>
         <select id="edit-st">
           <option value="rack">렉 보관</option>
           <option value="floor">바닥 보관</option>
@@ -1295,11 +1222,10 @@
       </div>
     </div>
 
-    <!-- 수정 모달: D창고 렉 (A~F동, 1~16호, 1~3층) -->
     <div id="edit-rack-fields">
       <div class="row3">
         <div>
-          <label>구역 (A~F동)</label>
+          <label for="edit-zone">구역 (A~F동)</label>
           <select id="edit-zone">
             <option value="">-</option>
             <option value="A">A동</option><option value="B">B동</option><option value="C">C동</option>
@@ -1307,7 +1233,7 @@
           </select>
         </div>
         <div>
-          <label id="edit-rack-label">호수 (1~16호)</label>
+          <label for="edit-rn" id="edit-rack-label">호수 (1~16호)</label>
           <select id="edit-rn">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option><option>4</option>
@@ -1317,7 +1243,7 @@
           </select>
         </div>
         <div>
-          <label>층 (1~3층)</label>
+          <label for="edit-fl">층 (1~3층)</label>
           <select id="edit-fl">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option>
@@ -1326,235 +1252,228 @@
       </div>
     </div>
 
-    <!-- 수정 모달: D창고 바닥 (1~3구역, 1~15열) -->
     <div id="edit-floor-fields" style="display:none">
       <div class="row2">
         <div>
-          <label>바닥 구역 (1~3구역)</label>
+          <label for="edit-d-fzone">바닥 구역 (1~3구역)</label>
           <select id="edit-d-fzone">
             <option value="">-</option>
             <option value="1">1구역</option><option value="2">2구역</option><option value="3">3구역</option>
           </select>
         </div>
         <div>
-          <label>열 번호 (1~13열)</label>
+          <label for="edit-d-fcol">열 번호 (1~13열)</label>
           <select id="edit-d-fcol">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
             <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-            <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
+            <option>11</option><option>12</option><option>13</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- 수정 모달: 천막동 바닥 (A~D구역, 1~15열) -->
     <div id="edit-t-fields" style="display:none">
       <div class="row2">
         <div>
-          <label>천막 구역 (A~D구역)</label>
+          <label for="edit-t-zone">천막 구역 (A~D구역)</label>
           <select id="edit-t-zone">
             <option value="">-</option>
             <option value="A">A구역</option><option value="B">B구역</option><option value="C">C구역</option><option value="D">D구역</option>
           </select>
         </div>
         <div>
-          <label>열 번호 (1~15열)</label>
+          <label for="edit-col">열 번호 (1~10열)</label>
           <select id="edit-col">
             <option value="">-</option>
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
             <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-            <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
           </select>
         </div>
       </div>
     </div>
 
     <div class="row2">
-      <div><label>입고/환입일</label><input type="date" id="edit-date"></div>
-      <div><label>비고</label><input type="text" id="edit-note"></div>
+      <div><label for="edit-date">입고/환입일</label><input type="date" id="edit-date"></div>
+      <div><label for="edit-note">비고</label><input type="text" id="edit-note"></div>
     </div>
 
-    <button id="btn-edit-save" class="btn btn-dark" style="margin-top:16px">수정 완료</button>
-    <button id="btn-edit-delete" class="btn" style="margin-top:8px;background:#fef2f2;color:#dc2626;border:1px solid #fca5a5">이 항목 삭제</button>
+    <button type="button" id="btn-edit-save" class="btn btn-dark btn-sub">수정 완료</button>
+    <button type="button" id="btn-edit-delete" class="btn btn-delete-soft">이 항목 삭제</button>
+  </div>
+</div>
+
+<div id="pw-modal" class="modal-backdrop center" style="display:none">
+  <div class="modal-card modal-sm">
+    <div class="modal-header">
+      <h3 class="modal-title">비밀번호 변경</h3>
+      <button type="button" id="pw-modal-close" class="modal-close">✕</button>
+    </div>
+    <div class="field-group">
+      <label for="pw-current">현재 비밀번호</label>
+      <input type="password" id="pw-current" placeholder="현재 비밀번호 입력">
+    </div>
+    <div class="field-group-lg">
+      <label for="pw-new">새 비밀번호 (4자 이상)</label>
+      <input type="password" id="pw-new" placeholder="새 비밀번호 입력">
+    </div>
+    <div id="pw-msg" class="msg-info mb-12" style="display:none"></div>
+    <button type="button" id="pw-submit" class="btn btn-dark">변경 완료</button>
+  </div>
+</div>
+
+<div id="pending-ocr-modal" class="modal-backdrop center" style="display:none">
+  <div class="modal-card modal-lg">
+    <div class="modal-header">
+      <h3 class="modal-title">📄 명세서 인식 결과 확인 (수정 가능)</h3>
+      <button type="button" onclick="document.getElementById('pending-ocr-modal').style.display='none'" class="modal-close">✕</button>
+    </div>
+    <div class="row2 mb-10">
+      <div><label for="pd-ocr-supplier" class="card-label-top">공급업체 (고정 유지)</label><input type="text" id="pd-ocr-supplier"></div>
+      <div><label for="pd-ocr-date" class="card-label-top">입고 예정일</label><input type="date" id="pd-ocr-date"></div>
+    </div>
+    <div class="table-scroll">
+      <table class="rec-table full-width-table">
+        <thead>
+          <tr>
+            <th>품번</th>
+            <th>품목명</th>
+            <th>Lot No</th>
+            <th>수량</th>
+            <th>단위</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="pending-ocr-tbody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-dark btn-sub" onclick="confirmOcrPendingBatch()">선택 항목 모두 입고 대기 등록</button>
+  </div>
+</div>
+
+<div id="receive-modal" class="modal-backdrop bottom" style="display:none">
+  <div class="modal-sheet modal-sheet-tall">
+    <div class="modal-header">
+      <h3 class="modal-title">📦 파레트 적치 (부분 입고 확정)</h3>
+      <button type="button" onclick="document.getElementById('receive-modal').style.display='none'" class="modal-close">✕</button>
+    </div>
+    <div id="rcv-title" class="modal-item-title"></div>
+    <div id="rcv-sub" class="modal-item-loc"></div>
+
+    <label for="rcv-qty" class="card-label-top">이번 파레트 적치 수량</label>
+    <div class="qty-max-row">
+      <input type="number" id="rcv-qty" min="0" step="any" class="flex-1">
+      <button type="button" onclick="setRcvAllQty()" class="btn-max-inline">잔량전체</button>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="rcv-wh">창고 (고정 유지)</label>
+        <select id="rcv-wh" onchange="updateWh('rcv')">
+          <option value="">선택하세요</option>
+          <option value="D">D창고</option>
+          <option value="T">천막동</option>
+          <option value="O">사무동</option>
+        </select>
+      </div>
+      <div>
+        <label for="rcv-st">보관 방식 (고정 유지)</label>
+        <select id="rcv-st" onchange="updateStorage('rcv')">
+          <option value="rack">렉 보관</option>
+          <option value="floor">바닥 보관</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="rcv-rack-fields">
+      <div class="row3">
+        <div>
+          <label for="rcv-zone">구역 (A~F동)</label>
+          <select id="rcv-zone" onchange="updateLocPreview('rcv')">
+            <option value="">-</option>
+            <option value="A">A동</option><option value="B">B동</option><option value="C">C동</option>
+            <option value="D">D동</option><option value="E">E동</option><option value="F">F동</option>
+          </select>
+        </div>
+        <div>
+          <label for="rcv-rn">호수 (1~16호)</label>
+          <select id="rcv-rn" onchange="updateLocPreview('rcv')">
+            <option value="">-</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+            <option>9</option><option>10</option><option>11</option><option>12</option>
+            <option>13</option><option>14</option><option>15</option><option>16</option>
+          </select>
+        </div>
+        <div>
+          <label for="rcv-fl">층 (1~3층)</label>
+          <select id="rcv-fl" onchange="updateLocPreview('rcv')">
+            <option value="">-</option>
+            <option>1</option><option>2</option><option>3</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="rcv-floor-fields" style="display:none">
+      <div class="row2">
+        <div>
+          <label for="rcv-d-fzone">바닥 구역 (1~3구역)</label>
+          <select id="rcv-d-fzone" onchange="updateLocPreview('rcv')">
+            <option value="">-</option>
+            <option value="1">1구역</option><option value="2">2구역</option><option value="3">3구역</option>
+          </select>
+        </div>
+        <div>
+          <label for="rcv-d-fcol">열 번호 (1~13열)</label>
+          <select id="rcv-d-fcol" onchange="updateLocPreview('rcv')">
+            <option value="">-</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            <option>11</option><option>12</option><option>13</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="rcv-t-fields" style="display:none">
+      <div class="row2">
+        <div>
+          <label for="rcv-t-zone">천막/사무 구역 (A~D구역)</label>
+          <select id="rcv-t-zone" onchange="updateLocPreview('rcv')">
+            <option value="">-</option>
+            <option value="A">A구역</option><option value="B">B구역</option><option value="C">C구역</option><option value="D">D구역</option>
+          </select>
+        </div>
+        <div>
+          <label for="rcv-col">열 번호 (1~10열)</label>
+          <select id="rcv-col" onchange="updateLocPreview('rcv')">
+            <option value="">-</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="rcv-loc-preview" class="loc-tip" style="display:none"></div>
+
+    <div class="row2">
+      <div><label for="rcv-lot">Lot No (동종 재고 ID)</label><input type="text" id="rcv-lot" placeholder="자동 불러오기 / 수정 가능"></div>
+      <div><label for="rcv-date">입고일</label><input type="date" id="rcv-date"></div>
+    </div>
+    <label for="rcv-po">PO 번호 (현장 직접 입력)</label>
+    <input type="text" id="rcv-po" placeholder="PO 번호 직접 입력">
+    <label for="rcv-note">비고</label>
+    <input type="text" id="rcv-note" placeholder="예: 1파레트">
+
+    <button type="button" class="btn btn-dark btn-sub" onclick="submitReceivePart()">✓ 이 위치에 적치 확정</button>
+    <button type="button" id="btn-rcv-undo" class="btn btn-light btn-undo" onclick="undoLastReceiveStep()">↩ 전작업 되돌리기 (실수 적치 취소)</button>
   </div>
 </div>
 
 <div id="toast" class="toast"></div>
-
-<!-- 비밀번호 변경 모달 -->
-<div id="pw-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;padding:20px">
-  <div style="background:#fff;border-radius:16px;padding:24px;width:100%;max-width:380px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <h3 style="font-size:16px;font-weight:600">비밀번호 변경</h3>
-      <button id="pw-modal-close" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--txt2)">✕</button>
-    </div>
-    <div style="margin-bottom:12px">
-      <label>현재 비밀번호</label>
-      <input type="password" id="pw-current" placeholder="현재 비밀번호 입력">
-    </div>
-    <div style="margin-bottom:20px">
-      <label>새 비밀번호 (4자 이상)</label>
-      <input type="password" id="pw-new" placeholder="새 비밀번호 입력">
-    </div>
-    <div id="pw-msg" style="display:none;margin-bottom:12px;padding:10px;border-radius:8px;font-size:13px;text-align:center"></div>
-    <button id="pw-submit" class="btn btn-dark">변경 완료</button>
-  </div>
-</div>
-
-
-  <!-- 거래명세서 OCR 판독 결과 확인 모달 -->
-  <div id="pending-ocr-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:1100;justify-content:center;align-items:center;padding:16px">
-    <div style="background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3 style="font-size:16px;font-weight:700">📄 명세서 인식 결과 확인 (수정 가능)</h3>
-        <button onclick="document.getElementById('pending-ocr-modal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer">✕</button>
-      </div>
-      <div class="row2" style="margin-bottom:10px">
-        <div><label style="margin-top:0">공급업체</label><input type="text" id="pd-ocr-supplier"></div>
-        <div><label style="margin-top:0">입고 예정일</label><input type="date" id="pd-ocr-date"></div>
-      </div>
-      <div style="overflow-x:auto">
-        <table class="rec-table" style="min-width:100%">
-          <thead>
-            <tr>
-              <th>품번</th>
-              <th>품목명</th>
-              <th>Lot No</th>
-              <th>수량</th>
-              <th>단위</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="pending-ocr-tbody"></tbody>
-        </table>
-      </div>
-      <button type="button" class="btn btn-dark" onclick="confirmOcrPendingBatch()" style="margin-top:14px">선택 항목 모두 입고 대기 등록</button>
-    </div>
-  </div>
-
-  <!-- 파레트별 분할 적치 모달 -->
-  <div id="receive-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:1100;justify-content:center;align-items:flex-end">
-    <div style="background:var(--card);border-radius:16px 16px 0 0;padding:20px 20px 36px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <h3 style="font-size:16px;font-weight:700">📦 파레트 적치 (부분 입고 확정)</h3>
-        <button onclick="document.getElementById('receive-modal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer">✕</button>
-      </div>
-      <div id="rcv-title" style="font-size:14px;font-weight:700;color:var(--txt)"></div>
-      <div id="rcv-sub" style="font-size:13px;font-weight:700;color:var(--blue);margin-top:2px;margin-bottom:12px"></div>
-
-      <label style="margin-top:0">이번 파레트 적치 수량</label>
-      <div style="display:flex;gap:8px">
-        <input type="number" id="rcv-qty" min="0" step="any" style="flex:1">
-        <button type="button" onclick="setRcvAllQty()" style="padding:0 14px;border-radius:10px;border:1px solid var(--border2);background:var(--bg);font-weight:700;cursor:pointer">잔량전체</button>
-      </div>
-
-      <div class="row2">
-        <div>
-          <label>창고</label>
-          <select id="rcv-wh" onchange="updateWh('rcv')">
-            <option value="">선택하세요</option>
-            <option value="D">D창고</option>
-            <option value="T">천막동</option>
-            <option value="O">사무동</option>
-          </select>
-        </div>
-        <div>
-          <label>보관 방식</label>
-          <select id="rcv-st" onchange="updateStorage('rcv')">
-            <option value="rack">렉 보관</option>
-            <option value="floor">바닥 보관</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="rcv-rack-fields">
-        <div class="row3">
-          <div>
-            <label>구역 (A~F동)</label>
-            <select id="rcv-zone" onchange="updateLocPreview('rcv')">
-              <option value="">-</option>
-              <option value="A">A동</option><option value="B">B동</option><option value="C">C동</option>
-              <option value="D">D동</option><option value="E">E동</option><option value="F">F동</option>
-            </select>
-          </div>
-          <div>
-            <label>호수 (1~16호)</label>
-            <select id="rcv-rn" onchange="updateLocPreview('rcv')">
-              <option value="">-</option>
-              <option>1</option><option>2</option><option>3</option><option>4</option>
-              <option>5</option><option>6</option><option>7</option><option>8</option>
-              <option>9</option><option>10</option><option>11</option><option>12</option>
-              <option>13</option><option>14</option><option>15</option><option>16</option>
-            </select>
-          </div>
-          <div>
-            <label>층 (1~3층)</label>
-            <select id="rcv-fl" onchange="updateLocPreview('rcv')">
-              <option value="">-</option>
-              <option>1</option><option>2</option><option>3</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div id="rcv-floor-fields" style="display:none">
-        <div class="row2">
-          <div>
-            <label>바닥 구역 (1~3구역)</label>
-            <select id="rcv-d-fzone" onchange="updateLocPreview('rcv')">
-              <option value="">-</option>
-              <option value="1">1구역</option><option value="2">2구역</option><option value="3">3구역</option>
-            </select>
-          </div>
-          <div>
-            <label>열 번호 (1~15열)</label>
-            <select id="rcv-d-fcol" onchange="updateLocPreview('rcv')">
-              <option value="">-</option>
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-              <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div id="rcv-t-fields" style="display:none">
-        <div class="row2">
-          <div>
-            <label>천막/사무 구역 (A~D구역)</label>
-            <select id="rcv-t-zone" onchange="updateLocPreview('rcv')">
-              <option value="">-</option>
-              <option value="A">A구역</option><option value="B">B구역</option><option value="C">C구역</option><option value="D">D구역</option>
-            </select>
-          </div>
-          <div>
-            <label>열 번호 (1~15열)</label>
-            <select id="rcv-col" onchange="updateLocPreview('rcv')">
-              <option value="">-</option>
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-              <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div id="rcv-loc-preview" class="loc-tip" style="display:none"></div>
-
-      <div class="row2">
-        <div><label>Lot No (동종 재고 ID)</label><input type="text" id="rcv-lot" placeholder="자동 불러오기 / 수정 가능"></div>
-        <div><label>입고일</label><input type="date" id="rcv-date"></div>
-      </div>
-      <label>PO 번호 (현장 직접 입력)</label>
-      <input type="text" id="rcv-po" placeholder="PO 번호 직접 입력">
-      <label>비고</label>
-      <input type="text" id="rcv-note" placeholder="예: 1파레트">
-
-      <button type="button" class="btn btn-dark" onclick="submitReceivePart()" style="margin-top:14px">✓ 이 위치에 적치 확정</button>
-    </div>
-  </div>
-
+<button type="button" class="theme-toggle" id="btn-theme" title="테마 변경">🌙</button>
 
 <script src="/js/app.js"></script>
 <script src="/js/admin.js"></script>
@@ -1569,7 +1488,6 @@
 <script src="/js/catalog_admin.js"></script>
 <script src="/js/reconcile.js"></script>
 <script src="/js/pending.js"></script>
-
 
 </body>
 </html>

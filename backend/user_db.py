@@ -1,88 +1,89 @@
 # =====================================================
-# user_db.py - 회원 데이터 저장/불러오기
-# =====================================================
-# 역할: 직원 계정 정보를 users.json 파일에 저장합니다.
-#
-# 파일 위치: backend/users.json (자동 생성)
-#
-# 기본 운영자 계정:
-#   아이디: admin
-#   비밀번호: admin1234
-#   (처음 실행 시 자동 생성, 나중에 변경 권장)
+# user_db.py - 회원(직원 계정) 데이터 저장소 유틸리티
+# - users.json 읽기, 그리고 json_store를 통한 잠금·원자적 저장
+# - 비밀번호 SHA256 해시 변환
+# - 최초 실행 시 기본 운영자(admin) 계정 자동 생성
+# - 기존 계정 호환(team 기본값 보완) 및 사용자 소속 팀 조회
 # =====================================================
 
-import json
-import os
 import hashlib
+import os
 import time
 
+from json_store import read_json, run_edit
+
+# 회원 계정 정보가 저장되는 JSON 파일 경로 (backend/users.json)
 USERS_FILE = os.path.join(os.path.dirname(__file__), 'users.json')
 
 
+def _default_admin():
+    return {
+        'id': int(time.time() * 1000),
+        'name': '운영자',
+        'username': 'admin',
+        'password': hash_password('admin1234'),
+        'role': 'admin',
+        'team': 'material',
+        'status': 'active',
+        'created': time.strftime('%Y-%m-%d'),
+    }
+
+
+# ─────────────────────────────────────────────────────
+# 비밀번호 해시화
+# - 평문 비밀번호를 그대로 저장하지 않고 SHA256 16진수 문자열로 변환
+# ─────────────────────────────────────────────────────
 def hash_password(password):
-    """
-    비밀번호를 SHA256으로 암호화합니다.
-    원본 비밀번호는 저장되지 않습니다.
-    """
     return hashlib.sha256(password.encode('utf-8')).hexdigest()
 
 
+# ─────────────────────────────────────────────────────
+# 회원 목록 불러오기
+# - 파일이 없으면 잠금을 잡은 뒤 기본 운영자(admin) 계정을 한 번만 생성
+# - 기존 회원 데이터에 'team' 필드가 누락된 경우 'material'로 자동 보완
+# - 파일이 비었거나 손상됐으면 예외 (빈 목록으로 덮어쓰지 않음)
+# ─────────────────────────────────────────────────────
 def load_users():
-    """
-    저장된 회원 데이터를 불러옵니다.
-    파일이 없으면 기본 운영자 계정을 생성합니다.
-    """
     if not os.path.exists(USERS_FILE):
-        # 기본 운영자 계정 자동 생성
-        default_admin = [{
-            'id'      : int(time.time() * 1000),
-            'name'    : '운영자',
-            'username': 'admin',
-            'password': hash_password('admin1234'),
-            'role'    : 'admin',   # 운영자
-            'team'    : 'material', # 팀원 소속
-            'status'  : 'active',  # 바로 활성화
-            'created' : time.strftime('%Y-%m-%d'),
-        }]
-        save_users(default_admin)
-        print("[알림] 기본 운영자 계정이 생성됐습니다.")
-        print("       아이디: admin / 비밀번호: admin1234")
-        print("       로그인 후 비밀번호를 변경하세요!")
-        return default_admin
-
-    try:
-        with open(USERS_FILE, 'r', encoding='utf-8') as f:
-            users = json.load(f)
-            # 기존 계정에 team 필드 없으면 자동으로 'material'로 설정
-            changed = False
-            for u in users:
-                if 'team' not in u:
-                    u['team'] = 'material'
-                    changed = True
-            if changed:
-                save_users(users)
+        def create_admin(docs):
+            users = docs[USERS_FILE].data
+            if users:
+                docs[USERS_FILE].skip = True
+                return users
+            users.append(_default_admin())
+            print("[알림] 기본 운영자 계정이 생성됐습니다.")
+            print("       아이디: admin / 비밀번호: admin1234")
+            print("       로그인 후 비밀번호를 변경하세요!")
             return users
-    except (json.JSONDecodeError, IOError):
-        return []
 
+        return run_edit([(USERS_FILE, [])], create_admin)
+
+    users = read_json(USERS_FILE, [])
+    if any('team' not in u for u in users):
+        def fill_team(docs):
+            current = docs[USERS_FILE].data
+            changed = False
+            for user in current:
+                if 'team' not in user:
+                    user['team'] = 'material'
+                    changed = True
+            if not changed:
+                docs[USERS_FILE].skip = True
+            return current
+
+        return run_edit([(USERS_FILE, [])], fill_team)
+    return users
+
+
+# ─────────────────────────────────────────────────────
+# 사용자 소속 팀 조회
+# - 운영자(admin)는 팀 제한 없이 전체 접근 가능하므로 'admin' 반환
+# - 일반/관리자 계정은 'team' 값 반환(없으면 'material')
+# ─────────────────────────────────────────────────────
 def get_user_team(user):
-    """
-    사용자의 팀을 반환 합니다.
-    - 운영자(admin)는 팀 구분 없이 전체 접근 가능
-    - team 필드가 없는 기존 계정은 'material'(자재팀)로 자동 설정
-    """
-    if user['role'] == 'admin':
+    if not user:
+        return 'material'
+    if user.get('role') == 'admin':
         return 'admin'
     return user.get('team', 'material')
 
-def save_users(users):
-    """
-    회원 데이터를 JSON 파일에 저장합니다.
-    """
-    try:
-        with open(USERS_FILE, 'w', encoding='utf-8') as f:
-            json.dump(users, f, ensure_ascii=False, indent=2)
-        return True
-    except IOError as e:
-        print(f"[저장 오류] {e}")
-        return False
