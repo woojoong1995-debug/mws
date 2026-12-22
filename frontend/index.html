@@ -327,14 +327,15 @@
       <label>카테고리</label>
       <input type="hidden" id="in-cat">
       <div id="in-cat-normal" class="cat-grid-4">
-        <div class="cat-choice" data-p="in" data-cat="카톤" onclick="pickCat('in','카톤')">카톤</div>
-        <div class="cat-choice" data-p="in" data-cat="인박스" onclick="pickCat('in','인박스')">인박스</div>
-        <div class="cat-choice" data-p="in" data-cat="단상자" onclick="pickCat('in','단상자')">단상자</div>
-        <div class="cat-choice" data-p="in" data-cat="사각캡" onclick="pickCat('in','사각캡')">사각캡</div>
         <div class="cat-choice" data-p="in" data-cat="필름" onclick="pickCat('in','필름')">필름</div>
+        <div class="cat-choice" data-p="in" data-cat="단상자" onclick="pickCat('in','단상자')">단상자</div>
+        <div class="cat-choice" data-p="in" data-cat="인박스" onclick="pickCat('in','인박스')">인박스</div>
+        <div class="cat-choice" data-p="in" data-cat="카톤" onclick="pickCat('in','카톤')">카톤</div>
         <div class="cat-choice" data-p="in" data-cat="스티커" onclick="pickCat('in','스티커')">스티커</div>
         <div class="cat-choice" data-p="in" data-cat="튜브" onclick="pickCat('in','튜브')">튜브</div>
         <div class="cat-choice" data-p="in" data-cat="사급제품" onclick="pickCat('in','사급제품')">사급제품</div>
+        <div class="cat-choice" data-p="in" data-cat="반제품" onclick="pickCat('in','반제품')">반제품</div>
+        <div class="cat-choice" data-p="in" data-cat="원단" onclick="pickCat('in','원단')">원단</div>
       </div>
       <div id="in-cat-fabric" class="cat-grid-2" style="display:none">
         <div class="cat-choice" data-p="in" data-cat="원단" onclick="pickCat('in','원단')">원단</div>
@@ -413,17 +414,17 @@
     <div class="card" id="dp-step1">
       <label class="card-label-top">카테고리 (선택)</label>
       <div id="dp-cat-filter" class="dp-cat-grid">
-        <div class="dp-cat-btn on" data-cat="" onclick="pickDpCat(this,'')">전체</div>
-        <div class="dp-cat-btn" data-cat="카톤" onclick="pickDpCat(this,'카톤')">카톤</div>
+        <div class="dp-cat-btn" data-cat="원단" onclick="pickDpCat(this,'원단')">원단</div>
+        <div class="dp-cat-btn" data-cat="스티커" onclick="pickDpCat(this,'스티커')">스티커</div>
+        <div class="dp-cat-btn" data-cat="필름" onclick="pickDpCat(this,'필름')">필름</div>
         <div class="dp-cat-btn" data-cat="단상자" onclick="pickDpCat(this,'단상자')">단상자</div>
         <div class="dp-cat-btn" data-cat="인박스" onclick="pickDpCat(this,'인박스')">인박스</div>
-        <div class="dp-cat-btn" data-cat="사각캡" onclick="pickDpCat(this,'사각캡')">사각캡</div>
-        <div class="dp-cat-btn" data-cat="필름" onclick="pickDpCat(this,'필름')">필름</div>
-        <div class="dp-cat-btn" data-cat="스티커" onclick="pickDpCat(this,'스티커')">스티커</div>
+        <div class="dp-cat-btn" data-cat="카톤" onclick="pickDpCat(this,'카톤')">카톤</div>
         <div class="dp-cat-btn" data-cat="튜브" onclick="pickDpCat(this,'튜브')">튜브</div>
         <div class="dp-cat-btn" data-cat="사급제품" onclick="pickDpCat(this,'사급제품')">사급제품</div>
-        <div class="dp-cat-btn" data-cat="원단" onclick="pickDpCat(this,'원단')">원단</div>
-        <div class="dp-cat-btn" data-cat="손발원단" onclick="pickDpCat(this,'손발원단')">손발원단</div>
+        <div class="dp-cat-btn" data-cat="반제품" onclick="pickDpCat(this,'반제품')">반제품</div>
+        <div class="dp-cat-btn" data-cat="기타" onclick="pickDpCat(this,'기타')">기타</div>
+        <div class="dp-cat-btn on" data-cat="" onclick="pickDpCat(this,'')">전체</div>
       </div>
       <label for="dp-suffix">품번 끝자리 입력</label>
       <p class="field-help">예: 0020 입력하면 <b>0020으로 끝나는</b> 품목만 나와요</p>
@@ -686,8 +687,8 @@
       <button type="button" class="cat-btn" data-cat="튜브">튜브</button>
       <button type="button" class="cat-btn" data-cat="사급제품">사급제품</button>
       <button type="button" class="cat-btn" data-cat="반제품">반제품</button>
+      <button type="button" class="cat-btn" data-cat="기타">기타</button>
       <button type="button" class="cat-btn on" data-cat="">전체</button>
-<button type="button" class="cat-btn" data-cat="기타">기타</button>
     </div>
     <div class="card filter-card">
       <div class="row2">
@@ -1160,17 +1161,16 @@
       <div>
         <label for="edit-cat">카테고리</label>
         <select id="edit-cat">
-          <option value="카톤">카톤</option>
+          <option value="스티커">스티커</option>
+          <option value="필름">필름</option>
           <option value="단상자">단상자</option>
           <option value="인박스">인박스</option>
-          <option value="사각캡">사각캡</option>
-          <option value="필름">필름</option>
-          <option value="스티커">스티커</option>
+          <option value="카톤">카톤</option>
           <option value="튜브">튜브</option>
           <option value="사급제품">사급제품</option>
-          <option value="원단">원단</option>
-          <option value="손발원단">손발원단</option>
+          <option value="반제품">반제품</option>
           <option value="기타">기타</option>
+          <option value="원단">원단</option>
         </select>
       </div>
     </div>
