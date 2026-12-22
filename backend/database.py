@@ -76,51 +76,26 @@ def delete_record(record_id):
 
 # ─────────────────────────────────────────────────────
 # 카테고리 자동 감지
-# - 1순위: 품번(code) 첫 글자 규칙(A/B/C/E/F/G/H/Q)
-# - 2순위: 품목명(name) 키워드 매칭
-# - 어느 쪽에도 해당하지 않으면 '기타' 반환
+# - 품번(code) 첫 글자 알파벳 기준 분류 (A/B/C/E/F/G/H/Q/Y)
+# - 해당 접두어가 없으면 '기타' 반환
 # ─────────────────────────────────────────────────────
+CATEGORY_BY_PREFIX = {
+    'A': '원단',
+    'B': '스티커',
+    'C': '필름',
+    'E': '단상자',
+    'F': '인박스',
+    'G': '카톤',
+    'H': '튜브',
+    'Q': '사급제품',
+    'Y': '반제품',
+}
+
+
 def detect_category(name, code=''):
     c = (code or '').strip().upper()
-    n = (name or '').lower().replace(' ', '').replace('.', '').replace('-', '')
-
-    # 1순위: 품번 접두어 기준 분류
-    if c:
-        first = c[0]
-        if first == 'A':
-            return '손발원단' if ('발' in n or '손' in n or '마스크' in n) else '원단'
-        if first == 'B':
-            return '스티커'
-        if first == 'C':
-            return '필름'
-        if first == 'E':
-            return '단상자'
-        if first == 'F':
-            return '인박스'
-        if first == 'G':
-            return '카톤'
-        if first == 'H':
-            return '튜브'
-        if first == 'Q':
-            return '사급제품'
-
-    # 보조: 품번이 비어 있거나 위 접두어에 없을 때만 품목명 확인
-    if '필름' in n:
-        return '필름'
-    if '카톤' in n:
-        return '카톤'
-    if '단상자' in n:
-        return '단상자'
-    if '인박스' in n:
-        return '인박스'
-    if '스티커' in n:
-        return '스티커'
-    if '튜브' in n:
-        return '튜브'
-    if '원단' in n and ('발' in n or '손' in n or '마스크' in n):
-        return '손발원단'
-    if '원단' in n:
-        return '원단'
+    if c and c[0] in CATEGORY_BY_PREFIX:
+        return CATEGORY_BY_PREFIX[c[0]]
     return '기타'
 
 

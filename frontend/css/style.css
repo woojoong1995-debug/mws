@@ -954,9 +954,17 @@ textarea:focus {
   #req-manage-list,
   #req-status-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     align-items: start;
+  }
+
+  #stock-list > *,
+  #prod-stock-list > *,
+  #history-list > *,
+  #req-manage-list > *,
+  #req-status-list > * {
+    min-width: 0;
   }
 
   #stock-list > p,
@@ -969,8 +977,26 @@ textarea:focus {
     grid-column: 1 / -1;
   }
 
-  .stock-group-card {
+  .stock-group-card,
+  .stock-group-card .item {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     margin-bottom: 0;
+  }
+
+  .stock-group-card .item-top {
+    min-width: 0;
+  }
+
+  .stock-group-card .item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stock-group-card .item-qty {
+    white-space: nowrap;
   }
 
   #sec-inbound .card,
