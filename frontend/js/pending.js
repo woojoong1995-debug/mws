@@ -121,13 +121,12 @@ async function loadPending() {
     var json = await res.json();
     pendingListCache = json.data || [];
 
-    if (json.last_supplier) {
+    var localSup = getSavedSupplier();
+    var pdSup = document.getElementById('pd-supplier');
+    if (localSup) {
+      if (pdSup && !pdSup.value.trim()) pdSup.value = localSup;
+    } else if (json.last_supplier) {
       saveFixedSupplier(json.last_supplier);
-    } else {
-      var pdSup = document.getElementById('pd-supplier');
-      if (pdSup && !pdSup.value && getSavedSupplier()) {
-        pdSup.value = getSavedSupplier();
-      }
     }
 
     if (json.last_location && !getSavedLocation()) {
