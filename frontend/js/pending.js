@@ -589,3 +589,122 @@ window.submitReceivePart = submitReceivePart;
 window.undoPendingById = undoPendingById;
 window.undoLastReceiveStep = undoLastReceiveStep;
 window.deletePendingItem = deletePendingItem;
+
+// ─────────────────────────────────────────────────────
+// 공급업체 즉시 고정 + 품번 입력 시 품목명 자동 조회
+// ─────────────────────────────────────────────────────
+var pendingNameManualEdited = false;
+var pendingCodeLookupTimer = null;
+
+function hydratePendingInputs() {
+  var supEl = document.getElementById('pd-supplier');
+  var savedSup = getSavedSupplier();
+  if (supEl && !supEl.value.trim() && savedSup) {
+    supEl.value = savedSup;
+  }
+
+  var dateEl = document.getElementById('pd-date');
+  if (dateEl && !dateEl.value) {
+    dateEl.value = getPendingToday();
+  }
+}
+
+async function lookupPendingCatalogName(code) {
+  var cleanCode = (code || '').trim().toUpperCase();
+  var nameEl = document.getElementById('pd-name');
+  if (!cleanCode || !nameEl || pendingNameManualEdited) return;
+
+  // 1) 이미 로드된 캐시/헬퍼 함수가 있으면 먼저 활용
+  if (typeof catalogCache !== 'undefined' && Array.isArray(catalogCache)) {
+    var cached = catalogCache.find(function (it) {
+      return (it.code || '').toUpperCase() === cleanCode;
+    });
+    if (cached && cached.name) {
+      nameEl.value = cached.name;
+      return;
+    }
+  }
+
+  // 2) 카탈로그 API 조회 (프로젝트 라우트에 맞게 실패 시 조용히 무시)
+  try {
+    var res = await fetch(API + '/catalog?q=' + encodeURIComponent(cleanCode), {
+      credentials: 'include',
+    });
+    if (!res.ok) return;
+    var json = await res.json();
+    var list = Array.isArray(json) ? json : (json.data || json.items || []);
+    var exact = list.find(function (it) {
+      return (it.code || '').toUpperCase() === cleanCode;
+    }) || list[0];
+    if (exact && exact.name && !pendingNameManualEdited) {
+      nameEl.value = exact.name;
+    }
+  } catch (e) {}
+}
+
+function bindPendingAutoHelpers() {
+  var supEl = document.getElementById('pd-supplier');
+  var codeEl = document.getElementById('pd-code');
+  var nameEl = document.getElementById('pd-name');
+
+  hydratePendingInputs();
+
+  if (supEl && !supEl.dataset.boundFixed) {
+    supEl.dataset.boundFixed = '1';
+    var syncSupplier = function () {
+      var val = supEl.value.trim();
+      if (val) {
+        saveFixedSupplier(val);
+      } else {
+        try { localStorage.removeItem(FIXED_SUPPLIER_KEY); } catch (e) {}
+      }
+    };
+    supEl.addEventListener('input', syncSupplier);
+    supEl.addEventListener('change', syncSupplier);
+  }
+
+  if (nameEl && !nameEl.dataset.boundManual) {
+    nameEl.dataset.boundManual = '1';
+    nameEl.addEventListener('input', function () {
+      pendingNameManualEdited = nameEl.value.trim().length > 0;
+    });
+  }
+
+  if (codeEl && !codeEl.dataset.boundLookup) {
+    codeEl.dataset.boundLookup = '1';
+    var scheduleLookup = function () {
+      pendingNameManualEdited = false;
+      clearTimeout(pendingCodeLookupTimer);
+      pendingCodeLookupTimer = setTimeout(function () {
+        lookupPendingCatalogName(codeEl.value);
+      }, 200);
+    };
+    codeEl.addEventListener('input', scheduleLookup);
+    codeEl.addEventListener('change', function () {
+      lookupPendingCatalogName(codeEl.value);
+    });
+  }
+}
+
+var _origSubmitManualPending = submitManualPending;
+submitManualPending = async function () {
+  var supEl = document.getElementById('pd-supplier');
+  if (supEl && supEl.value.trim()) {
+    saveFixedSupplier(supEl.value.trim());
+  }
+  await _origSubmitManualPending();
+  pendingNameManualEdited = false;
+  hydratePendingInputs();
+};
+
+var _origLoadPending = loadPending;
+loadPending = async function () {
+  await _origLoadPending();
+  bindPendingAutoHelpers();
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bindPendingAutoHelpers);
+} else {
+  bindPendingAutoHelpers();
+}
