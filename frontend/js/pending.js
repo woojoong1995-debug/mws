@@ -672,14 +672,14 @@ function bindPendingAutoHelpers() {
 
   if (codeEl && !codeEl.dataset.boundLookup) {
     codeEl.dataset.boundLookup = '1';
-    var scheduleLookup = function () {
-      pendingNameManualEdited = false;
-      clearTimeout(pendingCodeLookupTimer);
-      pendingCodeLookupTimer = setTimeout(function () {
+    codeEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(pendingCodeLookupTimer);
+        pendingNameManualEdited = false;
         lookupPendingCatalogName(codeEl.value);
-      }, 200);
-    };
-    codeEl.addEventListener('input', scheduleLookup);
+      }
+    });
     codeEl.addEventListener('change', function () {
       lookupPendingCatalogName(codeEl.value);
     });
