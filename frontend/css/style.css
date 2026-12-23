@@ -392,6 +392,20 @@ textarea:focus {
   margin-bottom: 4px;
 }
 
+.tbtn,
+.funit-btn {
+  padding: 10px 6px;
+  font-size: 13px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--txt2);
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  user-select: none;
+}
+
 .tbtn.on,
 .cat-choice.on,
 .dp-cat-btn.on,
@@ -421,9 +435,19 @@ textarea:focus {
 .cat-choice {
   width: 100%;
   min-width: 0;
+  padding: 10px 6px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--txt2);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  cursor: pointer;
+  user-select: none;
 }
 
 @media (min-width: 600px) {
@@ -540,9 +564,7 @@ textarea:focus {
 .cl-원단 { background: var(--green-bg); color: var(--green); }
 .cl-단상자 { background: var(--yellow-bg); color: var(--yellow); }
 .cl-인박스 { background: rgba(124, 58, 237, 0.14); color: #7c3aed; }
-.cl-사각캡 { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
 .cl-필름 { background: rgba(79, 70, 229, 0.14); color: #4f46e5; }
-.cl-손발원단 { background: rgba(219, 39, 119, 0.14); color: #db2777; }
 .cl-기타 { background: var(--surface-2); color: var(--txt2); }
 
 .depleted { opacity: 0.45; text-decoration: line-through; }
