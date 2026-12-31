@@ -2,7 +2,7 @@
 // inventory.js - 재고 조회, 창고/환입/1개월이상/카테고리/날짜 필터링 및 위치이동·수정 진입
 // - 창고/구분별(전체, D창고, 천막동, 사무동, 환입재고, 1개월 이상) 필터링(GET /api/inventory)
 // - 일반/원단(롤, kg, m, SET, 개) 단위별 그룹 합산 및 상세 행 렌더링
-// - 그룹별 입고 기간(최초~최근) 표시
+// - 그룹별 입고 기간(최초~최근) 및 상세 행 년/개월/일 경과 표시
 // - 빠른 위치이동(openMoveModal) 및 항목 수정(openEditModal) 모달 연동
 // =====================================================
 
@@ -38,16 +38,59 @@ function formatItemQtyText(item) {
 }
 
 // ─────────────────────────────────────────────────────
+// 날짜 문자열 정규화(YYYY-MM-DD)
+// ─────────────────────────────────────────────────────
+function normalizeDateYMD(dateStr) {
+  var raw = (dateStr || '').trim().replace(/[./]/g, '-').slice(0, 10);
+  if (!raw) return '';
+  var base = new Date(raw + 'T00:00:00');
+  return isNaN(base.getTime()) ? '' : raw;
+}
+
+// ─────────────────────────────────────────────────────
 // 입고일 기준 경과 일수 계산
 // ─────────────────────────────────────────────────────
 function getAgeDays(dateStr) {
-  var raw = (dateStr || '').trim();
+  var raw = normalizeDateYMD(dateStr);
   if (!raw) return 0;
   var base = new Date(raw + 'T00:00:00');
-  if (isNaN(base.getTime())) return 0;
   var now = new Date();
   var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.floor((today - base) / 86400000);
+}
+
+// ─────────────────────────────────────────────────────
+// 입고일 기준 경과 기간(년/개월/일) 텍스트 포맷터
+// ─────────────────────────────────────────────────────
+function formatElapsedYMD(dateStr) {
+  var raw = normalizeDateYMD(dateStr);
+  if (!raw) return '';
+  var base = new Date(raw + 'T00:00:00');
+
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (today <= base) return '';
+
+  var years = today.getFullYear() - base.getFullYear();
+  var months = today.getMonth() - base.getMonth();
+  var days = today.getDate() - base.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    var prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    days += prevMonthLastDay;
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  var parts = [];
+  if (years > 0) parts.push(years + '년');
+  if (months > 0) parts.push(months + '개월');
+  if (days > 0 || parts.length === 0) parts.push(days + '일');
+
+  return parts.join(' ') + ' 경과';
 }
 
 // ─────────────────────────────────────────────────────
@@ -57,7 +100,7 @@ function getGroupDateMeta(items) {
   var activeItems = (items || []).filter(function (it) { return !it.depleted; });
   var targetItems = activeItems.length ? activeItems : (items || []);
   var dates = targetItems
-    .map(function (it) { return (it.date || '').trim(); })
+    .map(function (it) { return normalizeDateYMD(it.date); })
     .filter(Boolean)
     .sort();
   if (!dates.length) return { text: '', days: 0, over30: false };
@@ -173,6 +216,7 @@ async function loadStock() {
         var depCls = item.depleted ? 'depleted' : '';
         var depBadge = item.depleted ? '<span class="depleted-badge">소진</span>' : '';
         var ageDays = getAgeDays(item.date);
+        var elapsedTxt = (!item.depleted && ageDays >= 30) ? formatElapsedYMD(item.date) : '';
         var canEdit = currentUser && (
           currentUser.role === 'admin' ||
           currentUser.role === 'manager' ||
@@ -188,7 +232,7 @@ async function loadStock() {
           '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
             '<div style="min-width:0;flex:1">' +
               '<div class="item-code">' + (item.lot ? 'Lot: <b>' + item.lot + '</b>' : '-') + depBadge + '</div>' +
-              '<div style="font-size:13.5px;color:var(--txt);font-weight:700;margin-top:2px">📍 ' + (item.loc || '-') + ' <span style="font-weight:400;color:var(--txt2);font-size:12px">· ' + item.date + (!item.depleted && ageDays >= 30 ? ' (' + ageDays + '일 경과)' : '') + '</span></div>' +
+              '<div style="font-size:13.5px;color:var(--txt);font-weight:700;margin-top:2px">📍 ' + (item.loc || '-') + ' <span style="font-weight:400;color:var(--txt2);font-size:12px">· ' + (item.date || '-') + (elapsedTxt ? ' (' + elapsedTxt + ')' : '') + '</span></div>' +
               (item.po
                 ? '<div style="font-size:12px;margin-top:2px"><span style="background:var(--yellow-bg);color:var(--yellow);padding:2px 6px;border-radius:4px;font-size:11.5px;font-weight:700">PO: ' + item.po + '</span></div>'
                 : '') +
