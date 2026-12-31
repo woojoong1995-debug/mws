@@ -673,6 +673,7 @@
       <button type="button" id="st-wh-T" class="tbtn" onclick="setStockWh('T')">천막동</button>
       <button type="button" id="st-wh-O" class="tbtn" onclick="setStockWh('O')">사무동</button>
       <button type="button" id="st-wh-hj" class="tbtn" onclick="setStockWh('hj')">환입재고</button>
+      <button type="button" id="st-wh-aged" class="tbtn" onclick="setStockWh('aged')">1개월 이상</button>
     </div>
     <div class="cat-filter">
       <button type="button" class="cat-btn" data-cat="원단">원단</button>
@@ -1153,8 +1154,9 @@
       <div><label for="edit-name">품목명</label><input type="text" id="edit-name"></div>
       <div><label for="edit-code">품번</label><input type="text" id="edit-code"></div>
     </div>
-    <div class="row2">
+    <div class="row3">
       <div><label for="edit-lot">루트번호 (Lot)</label><input type="text" id="edit-lot"></div>
+      <div><label for="edit-po">PO 번호</label><input type="text" id="edit-po" placeholder="예: PO-2026-001"></div>
       <div>
         <label for="edit-cat">카테고리</label>
         <select id="edit-cat">

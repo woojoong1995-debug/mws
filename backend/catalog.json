@@ -1,0 +1,13 @@
+[
+  {
+    "code": "G00E000017",
+    "name": "TEST",
+    "cat": "카톤",
+    "item_type": "normal",
+    "fabric_unit": "",
+    "spec_w": 0.0,
+    "spec_l": 0.0,
+    "spec_m": 0.0,
+    "unit_weight": 0.0
+  }
+]

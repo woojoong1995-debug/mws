@@ -1,18 +1,19 @@
 // =====================================================
-// inventory.js - 재고 조회, 창고/환입/카테고리/날짜 필터링 및 위치이동·수정 진입
-// - 창고별(전체, D창고, 천막동, 사무동, 환입재고) 필터링(GET /api/inventory)
+// inventory.js - 재고 조회, 창고/환입/1개월이상/카테고리/날짜 필터링 및 위치이동·수정 진입
+// - 창고/구분별(전체, D창고, 천막동, 사무동, 환입재고, 1개월 이상) 필터링(GET /api/inventory)
 // - 일반/원단(롤, kg, m, SET, 개) 단위별 그룹 합산 및 상세 행 렌더링
+// - 그룹별 입고 기간(최초~최근) 표시
 // - 빠른 위치이동(openMoveModal) 및 항목 수정(openEditModal) 모달 연동
 // =====================================================
 
 var currentStockWh = 'all';
 
 // ─────────────────────────────────────────────────────
-// 창고/환입재고 탭 선택 및 재고 목록 재조회
+// 창고/환입재고/1개월 이상 탭 선택 및 재고 목록 재조회
 // ─────────────────────────────────────────────────────
 function setStockWh(wh) {
   currentStockWh = wh;
-  ['all', 'D', 'T', 'O', 'hj'].forEach(function (w) {
+  ['all', 'D', 'T', 'O', 'hj', 'aged'].forEach(function (w) {
     var el = document.getElementById('st-wh-' + w);
     if (el) el.classList.toggle('on', w === wh);
   });
@@ -34,6 +35,42 @@ function formatItemQtyText(item) {
     return (item.rolls || 0) + '롤' + wStr + specStr;
   }
   return (item.qty || 0) + '개';
+}
+
+// ─────────────────────────────────────────────────────
+// 입고일 기준 경과 일수 계산
+// ─────────────────────────────────────────────────────
+function getAgeDays(dateStr) {
+  var raw = (dateStr || '').trim();
+  if (!raw) return 0;
+  var base = new Date(raw + 'T00:00:00');
+  if (isNaN(base.getTime())) return 0;
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.floor((today - base) / 86400000);
+}
+
+// ─────────────────────────────────────────────────────
+// 그룹 입고 기간(최초~최근) 및 30일 경과 계산
+// ─────────────────────────────────────────────────────
+function getGroupDateMeta(items) {
+  var activeItems = (items || []).filter(function (it) { return !it.depleted; });
+  var targetItems = activeItems.length ? activeItems : (items || []);
+  var dates = targetItems
+    .map(function (it) { return (it.date || '').trim(); })
+    .filter(Boolean)
+    .sort();
+  if (!dates.length) return { text: '', days: 0, over30: false };
+
+  var firstDate = dates[0];
+  var lastDate = dates[dates.length - 1];
+  var days = getAgeDays(firstDate);
+
+  return {
+    text: firstDate === lastDate ? firstDate : (firstDate + ' ~ ' + lastDate),
+    days: days,
+    over30: days >= 30,
+  };
 }
 
 // ─────────────────────────────────────────────────────
@@ -60,6 +97,9 @@ async function loadStock() {
     if (currentStockWh === 'T') items = items.filter(function (i) { return i.wh === 'T' && i.kind !== 'hwanjip'; });
     if (currentStockWh === 'O') items = items.filter(function (i) { return i.wh === 'O' && i.kind !== 'hwanjip'; });
     if (currentStockWh === 'hj') items = items.filter(function (i) { return i.kind === 'hwanjip'; });
+    if (currentStockWh === 'aged') {
+      items = items.filter(function (i) { return !i.depleted && getAgeDays(i.date) >= 30; });
+    }
 
     if (!items.length) {
       list.innerHTML = '<p class="loading">조건에 맞는 재고가 없습니다</p>';
@@ -121,6 +161,7 @@ async function loadStock() {
       var totalTxt = totalParts.join(' / ') || '0';
       var catLabel = g.cat ? '<span class="cat-lbl cl-' + g.cat + '">' + g.cat + '</span>' : '';
       var count = g.items.length;
+      var dateMeta = getGroupDateMeta(g.items);
 
       var rows = g.items.map(function (item) {
         var badgeCls = item.kind === 'hwanjip' ? 'b-r' : item.wh === 'D' ? 'b-d' : 'b-t';
@@ -131,6 +172,7 @@ async function loadStock() {
         var qtyTxt = formatItemQtyText(item);
         var depCls = item.depleted ? 'depleted' : '';
         var depBadge = item.depleted ? '<span class="depleted-badge">소진</span>' : '';
+        var ageDays = getAgeDays(item.date);
         var canEdit = currentUser && (
           currentUser.role === 'admin' ||
           currentUser.role === 'manager' ||
@@ -146,7 +188,7 @@ async function loadStock() {
           '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
             '<div style="min-width:0;flex:1">' +
               '<div class="item-code">' + (item.lot ? 'Lot: <b>' + item.lot + '</b>' : '-') + depBadge + '</div>' +
-              '<div style="font-size:13.5px;color:var(--txt);font-weight:700;margin-top:2px">📍 ' + (item.loc || '-') + ' <span style="font-weight:400;color:var(--txt2);font-size:12px">· ' + item.date + '</span></div>' +
+              '<div style="font-size:13.5px;color:var(--txt);font-weight:700;margin-top:2px">📍 ' + (item.loc || '-') + ' <span style="font-weight:400;color:var(--txt2);font-size:12px">· ' + item.date + (!item.depleted && ageDays >= 30 ? ' (' + ageDays + '일 경과)' : '') + '</span></div>' +
               (item.po
                 ? '<div style="font-size:12px;margin-top:2px"><span style="background:var(--yellow-bg);color:var(--yellow);padding:2px 6px;border-radius:4px;font-size:11.5px;font-weight:700">PO: ' + item.po + '</span></div>'
                 : '') +
@@ -169,12 +211,15 @@ async function loadStock() {
       }).join('');
 
       return '<div class="card stock-group-card" style="margin-bottom:10px">' +
-        '<div class="stock-group-header" data-gi="' + gi + '" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="toggleStockGroup(' + gi + ')">' +
+        '<div class="stock-group-header" data-gi="' + gi + '" style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer" onclick="toggleStockGroup(' + gi + ')">' +
           '<div style="min-width:0;flex:1">' +
             '<div class="item-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (g.name || '-') + catLabel + '</div>' +
-            '<div class="item-code">' + (g.code || '') + ' · ' + count + '건</div>' +
+            '<div class="item-code" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+              (g.code || '') + ' · ' + count + '건' +
+              (dateMeta.text ? ' · 입고 ' + dateMeta.text : '') +
+            '</div>' +
           '</div>' +
-          '<div style="text-align:right;flex-shrink:0;margin-left:8px">' +
+          '<div style="text-align:right;flex-shrink:0">' +
             '<div class="item-qty">' + totalTxt + '</div>' +
             '<div class="item-code" id="stock-arrow-' + gi + '">▼ 펼치기</div>' +
           '</div>' +

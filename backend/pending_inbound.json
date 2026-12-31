@@ -1,0 +1,25 @@
+[
+  {
+    "id": 1798164111540,
+    "code": "G00E000017",
+    "name": "TEST",
+    "cat": "카톤",
+    "item_type": "normal",
+    "fabric_unit": "",
+    "spec_w": 0.0,
+    "spec_l": 0.0,
+    "spec_m": 0.0,
+    "unit_weight": 0.0,
+    "total_qty": 123.0,
+    "received_qty": 0.0,
+    "remain_qty": 123.0,
+    "unit": "개",
+    "lot": "TEST",
+    "po": "123",
+    "supplier": "test",
+    "due_date": "2026-12-25",
+    "note": "",
+    "created_by": "dnwnd660",
+    "receive_history": []
+  }
+]

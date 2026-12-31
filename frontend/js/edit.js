@@ -1,7 +1,7 @@
 // =====================================================
 // edit.js - 빠른 위치 이동, 입/환입 항목 전체 수정 및 불출 취소 처리
 // - 빠른 위치 이동(D창고 렉·바닥, 천막동/사무동) 및 저장(PUT /api/record/<id>)
-// - 신규 입고 ↔ 환입 전환, 일반/원단 단위별 수량·무게·길이 수정 및 저장
+// - 신규 입고 ↔ 환입 전환, 일반/원단 단위별 수량·무게·길이 및 PO 번호 수정
 // - 불출 이력 취소 및 재고 복원(DELETE /api/outbound/<id>)
 // =====================================================
 
@@ -159,7 +159,7 @@ async function saveMoveLocation() {
 }
 
 // ─────────────────────────────────────────────────────
-// 전체 수정 모달 (신규 입고 ↔ 환입 전환, 품목유형/단위/위치 수정)
+// 전체 수정 모달 (신규 입고 ↔ 환입 전환, 품목유형/단위/위치/PO 수정)
 // ─────────────────────────────────────────────────────
 function setEditKind(kind) {
   var btnIn = document.getElementById('edit-kind-in');
@@ -188,6 +188,8 @@ function openEditModal(id) {
       document.getElementById('edit-name').value = item.name || '';
       document.getElementById('edit-code').value = item.code || '';
       document.getElementById('edit-lot').value = item.lot || '';
+      var editPo = document.getElementById('edit-po');
+      if (editPo) editPo.value = item.po || '';
       document.getElementById('edit-date').value = item.date || '';
       document.getElementById('edit-note').value = item.note || '';
       document.getElementById('edit-cat').value = item.cat || '기타';
@@ -288,11 +290,13 @@ async function saveEdit() {
   if (!editingId || !editingData) return;
 
   var loc = buildEditLoc();
+  var editPo = document.getElementById('edit-po');
   var updatedData = Object.assign({}, editingData, {
     kind: editingData.kind || 'in',
     name: document.getElementById('edit-name').value.trim(),
     code: document.getElementById('edit-code').value.trim(),
     lot: document.getElementById('edit-lot').value.trim(),
+    po: editPo ? editPo.value.trim() : (editingData.po || ''),
     wh: document.getElementById('edit-wh').value,
     loc: loc,
     date: document.getElementById('edit-date').value,
